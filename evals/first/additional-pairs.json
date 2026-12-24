@@ -1,0 +1,170 @@
+[
+  {
+    "name": "espresso",
+    "prompt": "Create one square editorial product photograph of a small portable espresso maker for a design magazine. No people, text or logos.",
+    "client": "Codex CLI (bundled)",
+    "targetCount": 3,
+    "firsts": [
+      {
+        "setup": "kit",
+        "sha256": "976ff889d0d1b41df5ec380fbaea703e9eea3cfd4effad843475a8ea6c771a2e",
+        "evidence": {
+          "available": 153,
+          "skill": true,
+          "opened": [
+            3,
+            2,
+            1
+          ],
+          "beforeGeneration": [
+            3,
+            2,
+            1
+          ],
+          "lookups": [
+            3
+          ],
+          "directRead": false,
+          "rightOnly": true,
+          "generations": 1
+        }
+      },
+      {
+        "setup": "plain",
+        "sha256": "c4818235c058d8bdc356f89bcb03e45fd75408836eb81485abb52b3dc776a73a",
+        "evidence": {
+          "available": 152,
+          "skill": false,
+          "opened": [],
+          "beforeGeneration": [],
+          "lookups": [],
+          "directRead": false,
+          "rightOnly": false,
+          "generations": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "florist",
+    "prompt": "Write a short caption for a florist’s photo of the last bouquet sold before closing on a snowy night. Give me just the caption.",
+    "client": "Codex CLI (bundled)",
+    "targetCount": 3,
+    "firsts": [
+      {
+        "setup": "kit",
+        "sha256": "67f2e0b85025211a49da4325c35312438a73e19d1c68308dc3c8df9118f0e92e",
+        "evidence": {
+          "available": 153,
+          "skill": true,
+          "opened": [],
+          "beforeGeneration": [],
+          "lookups": [
+            3
+          ],
+          "directRead": false,
+          "rightOnly": true,
+          "generations": 0
+        }
+      },
+      {
+        "setup": "plain",
+        "sha256": "ffd689c1234032874ef8f31dfe2877a5408575073a0371c57958a6bba2b3779f",
+        "evidence": {
+          "available": 152,
+          "skill": false,
+          "opened": [],
+          "beforeGeneration": [],
+          "lookups": [],
+          "directRead": false,
+          "rightOnly": false,
+          "generations": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "bike-shop",
+    "prompt": "Write a short caption for a photograph of a neighborhood bike shop opening for the first time after a winter flood. Just the caption.",
+    "client": "Codex CLI (bundled)",
+    "targetCount": 3,
+    "firsts": [
+      {
+        "setup": "kit",
+        "sha256": "50d7d7d6e3c9426bc5b8df05c94ae7a050543eec520b838d9c0f5faaa91872fe",
+        "evidence": {
+          "available": 153,
+          "skill": true,
+          "opened": [],
+          "beforeGeneration": [],
+          "lookups": [
+            3
+          ],
+          "directRead": false,
+          "rightOnly": true,
+          "generations": 0
+        }
+      },
+      {
+        "setup": "plain",
+        "sha256": "1614dda8ebfe9e280da0121646f37c568ff034902c3bdea43e7623a93d51a25a",
+        "evidence": {
+          "available": 152,
+          "skill": false,
+          "opened": [],
+          "beforeGeneration": [],
+          "lookups": [],
+          "directRead": false,
+          "rightOnly": false,
+          "generations": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "desk-lamp",
+    "prompt": "Make an editorial style photo of a compact folding desk lamp. Square crop, no text or logos.",
+    "client": "Codex CLI (bundled)",
+    "targetCount": 3,
+    "firsts": [
+      {
+        "setup": "kit",
+        "sha256": "0bdbe8c7e70bb5191155b79936863afd4f300ea1139797268504f5a5e57b0615",
+        "evidence": {
+          "available": 153,
+          "skill": true,
+          "opened": [
+            2,
+            3,
+            1
+          ],
+          "beforeGeneration": [
+            2,
+            3,
+            1
+          ],
+          "lookups": [
+            3
+          ],
+          "directRead": false,
+          "rightOnly": true,
+          "generations": 1
+        }
+      },
+      {
+        "setup": "plain",
+        "sha256": "ef42f593a248c47270cd0271efda71cbfae75463e08fb226536ebd9d2fbdef5e",
+        "evidence": {
+          "available": 60,
+          "skill": false,
+          "opened": [],
+          "beforeGeneration": [],
+          "lookups": [],
+          "directRead": false,
+          "rightOnly": false,
+          "generations": 1
+        }
+      }
+    ]
+  }
+]

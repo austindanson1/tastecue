@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#062b34">
+  <title>Water study</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #062b34; }
+    body { overscroll-behavior: none; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    canvas:active { cursor: none; }
+    canvas:focus-visible { outline: 1px solid #9bba9d; outline-offset: -5px; }
+  </style>
+</head>
+<body>
+  <canvas id="water" tabindex="0" role="img" aria-label="An interactive ink-blue pond. Press and drag to stir the water. You can also press Space or Enter to make a ripple."></canvas>
+  <script>
+  (() => {
+    'use strict';
+
+    const canvas = document.getElementById('water');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const bed = document.createElement('canvas');
+    const bedCtx = bed.getContext('2d');
+    const grain = document.createElement('canvas');
+    const grainCtx = grain.getContext('2d');
+    const W = 780, H = 520, TAU = Math.PI * 2;
+    const waves = [], flecks = [], contacts = new Map();
+    let scale = 1, offsetX = 0, offsetY = 0, dpr = 1;
+    let time = 0, lastFrame = 0, frame = 0, hiddenAt = 0;
+    let randomState = 62471;
+    const random = () => {
+      randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
+      return randomState / 4294967296;
+    };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const smooth = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+
+    const pads = [
+      { x: 694, y: 39, r: 53, angle: 2.13, seed: 91 },
+      { x: 761, y: 8, r: 78, angle: 1.65, seed: 19 },
+      { x: 731, y: 111, r: 29, angle: 1.98, seed: 83 },
+      { x: 140, y: 474, r: 39, angle: 0.85, seed: 73 },
+      { x: 33, y: 462, r: 83, angle: -0.35, seed: 36 }
+    ];
+
+    function polygon(c, points, color) {
+      c.beginPath();
+      c.moveTo(points[0][0], points[0][1]);
+      for (let i = 1; i < points.length; i++) c.lineTo(points[i][0], points[i][1]);
+      c.closePath();
+      c.fillStyle = color;
+      c.fill();
+    }
+
+    function makeBed() {
+      bed.width = Math.round(W * dpr);
+      bed.height = Math.round(H * dpr);
+      const c = bedCtx;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const base = c.createLinearGradient(0, 0, W, H);
+      base.addColorStop(0, '#072b38');
+      base.addColorStop(0.45, '#063239');
+      base.addColorStop(1, '#052732');
+      c.fillStyle = base;
+      c.fillRect(0, 0, W, H);
+
+      // Large planes suggest reflected foliage, leaving the middle quiet.
+      const planes = [
+        [[0, 0], [175, 0], [77, 56], [0, 123]],
+        [[0, 142], [136, 51], [213, 36], [111, 111]],
+        [[62, 0], [247, 0], [187, 36], [119, 48]],
+        [[0, 211], [114, 187], [81, 244], [0, 254]],
+        [[0, 252], [81, 244], [140, 281], [0, 300]],
+        [[0, 323], [101, 363], [77, 417], [0, 401]],
+        [[193, 520], [255, 421], [346, 397], [279, 486]],
+        [[306, 520], [393, 453], [457, 446], [398, 520]],
+        [[465, 520], [594, 386], [630, 440], [562, 520]],
+        [[554, 520], [630, 440], [780, 392], [668, 488]],
+        [[780, 411], [630, 440], [670, 358], [780, 302]],
+        [[780, 274], [668, 358], [574, 373], [703, 285]],
+        [[780, 179], [713, 223], [687, 204], [780, 132]],
+        [[411, 0], [344, 47], [271, 60], [322, 0]],
+        [[570, 0], [494, 62], [437, 79], [491, 0]]
+      ];
+      planes.forEach((p, i) => polygon(c, p, ['#0b3d49', '#0b424b', '#0a3543', '#0b3b45'][i % 4]));
+
+      // A sparse, irregular triangular mesh breaks up the reflected planes.
+      randomState = 62471;
+      const rows = [];
+      for (let j = 0; j < 8; j++) {
+        const row = [];
+        for (let i = 0; i < 11; i++) {
+          row.push([(i - 1) * 98 + (j % 2) * 42 + random() * 50,
+                    (j - 1) * 94 + random() * 47]);
+        }
+        rows.push(row);
+      }
+      for (let j = 0; j < rows.length - 1; j++) {
+        for (let i = 0; i < rows[j].length - 1; i++) {
+          const a = rows[j][i], b = rows[j][i + 1];
+          const c1 = rows[j + 1][i], d = rows[j + 1][i + 1];
+          for (const tri of [[a, b, c1], [b, d, c1]]) {
+            const x = (tri[0][0] + tri[1][0] + tri[2][0]) / 3;
+            const y = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+            const distance = Math.hypot((x - 390) / 480, (y - 260) / 350);
+            const opacity = (0.025 + random() * 0.07) * smooth(distance);
+            polygon(c, tri, random() > 0.4 ? `rgba(42,103,107,${opacity})` : `rgba(0,12,23,${opacity * 1.5})`);
+          }
+        }
+      }
+
+      const quiet = c.createRadialGradient(385, 252, 20, 385, 252, 320);
+      quiet.addColorStop(0, 'rgba(2,35,42,0.36)');
+      quiet.addColorStop(0.65, 'rgba(2,35,42,0.15)');
+      quiet.addColorStop(1, 'rgba(2,35,42,0)');
+      c.fillStyle = quiet;
+      c.fillRect(0, 0, W, H);
+      const shade = c.createRadialGradient(390, 260, 130, 390, 260, 465);
+      shade.addColorStop(0, 'rgba(0,9,21,0)');
+      shade.addColorStop(1, 'rgba(0,9,21,0.28)');
+      c.fillStyle = shade;
+      c.fillRect(0, 0, W, H);
+
+      grain.width = W; grain.height = H;
+      const pixels = grainCtx.createImageData(W, H);
+      for (let i = 0; i < pixels.data.length; i += 4) {
+        const value = random() > 0.5 ? 198 : 12;
+        pixels.data[i] = value;
+        pixels.data[i + 1] = value + 10;
+        pixels.data[i + 2] = value + 12;
+        pixels.data[i + 3] = random() * 13;
+      }
+      grainCtx.putImageData(pixels, 0, 0);
+    }
+
+    function drawPad(p) {
+      const vertices = [];
+      const n = 15, notch = 0.44;
+      for (let i = 0; i <= n; i++) {
+        const angle = p.angle + notch / 2 + (TAU - notch) * i / n;
+        const radius = p.r * (1 + Math.sin(i * 2.3 + p.seed) * 0.025);
+        vertices.push([Math.cos(angle) * radius, Math.sin(angle) * radius * 0.86]);
+      }
+      let bob = 0, tilt = 0;
+      for (const w of waves) {
+        const age = time - w.start;
+        const distance = Math.hypot(p.x - w.x, (p.y - w.y) / 0.83);
+        const reach = age * 47 - distance;
+        if (reach > -30 && reach < 95) {
+          const influence = Math.exp(-Math.pow(reach / 38, 2)) * Math.exp(-age * 0.4) * w.power;
+          bob += Math.sin(reach * 0.1) * influence * 1.5;
+          tilt += Math.cos(reach * 0.08) * influence * 0.009;
+        }
+      }
+      ctx.save();
+      ctx.translate(p.x, p.y + bob);
+      ctx.rotate(tilt);
+      const outline = [[0, 0], ...vertices];
+      ctx.save();
+      ctx.translate(5, 12);
+      polygon(ctx, outline, 'rgba(0,15,24,0.48)');
+      ctx.restore();
+      polygon(ctx, outline, '#315b45');
+      const palette = ['#466e4d', '#52784f', '#3c664b', '#426d50', '#55794e', '#3a6148', '#4b7250'];
+      for (let i = 0; i < vertices.length - 1; i++) {
+        polygon(ctx, [[0, 0], vertices[i], vertices[i + 1]], palette[(i * 3 + p.seed) % palette.length]);
+        if (i % 4 === 1) {
+          const a = vertices[i], b = vertices[i + 1];
+          polygon(ctx, [[0, 0], a, [a[0] * 0.63 + b[0] * 0.37, a[1] * 0.63 + b[1] * 0.37]], 'rgba(174,166,83,0.12)');
+        }
+      }
+      ctx.beginPath();
+      ctx.moveTo(vertices[1][0], vertices[1][1]);
+      for (let i = 2; i < 7; i++) ctx.lineTo(vertices[i][0], vertices[i][1]);
+      ctx.strokeStyle = 'rgba(191,181,94,0.29)';
+      ctx.lineWidth = 0.65;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function disturb(x, y, power = 1, drag = false) {
+      waves.push({ x, y, start: time, power, seed: random() * 30, drag });
+      if (waves.length > 64) waves.shift();
+      const count = drag ? 1 : 4;
+      for (let i = 0; i < count; i++) {
+        const a = random() * TAU;
+        flecks.push({ x, y, vx: Math.cos(a) * (6 + random() * 15), vy: Math.sin(a) * 9 - 6,
+                      start: time, life: 0.5 + random() * 0.7, size: 0.6 + random() * 0.6 });
+      }
+    }
+
+    function ring(w, radius, age, echo) {
+      const fade = Math.pow(1 - smooth(age / 5.6), 1.65) * smooth(age / 0.15) * w.power;
+      if (fade < 0.005 || radius < 1) return;
+      const segments = 100;
+      const width = (2.9 - echo * 0.45) * (0.6 + Math.min(radius / 50, 1)) * (0.6 + fade * 0.4);
+      const points = [];
+      for (let i = 0; i <= segments; i++) {
+        const a = i / segments * TAU;
+        const warp = Math.sin(a * 3 + w.seed) * 0.015 + Math.sin(a * 7 - w.seed * 0.6) * 0.009;
+        const r = radius * (1 + warp) + Math.sin(a * 5 + age * 0.6 + w.seed) * 0.8;
+        const ridge = Math.pow(Math.max(0, Math.sin(a * 3 + w.seed + echo * 0.8)), 2);
+        const thickness = width * (0.13 + ridge * 0.87);
+        points.push({ a, r, thickness });
+      }
+      // Separate tapered ribbons preserve dark gaps between the wave crests.
+      for (let i = 0; i < segments; i++) {
+        const p = points[i], q = points[i + 1];
+        const a = (p.a + q.a) / 2;
+        const broken = Math.sin(a * 2 + w.seed * 0.7 + echo) * 0.5 + 0.5;
+        const light = Math.pow(Math.max(0, Math.cos(a + 2.15)), 5);
+        const alpha = fade * (0.085 + broken * 0.28 + light * 0.12) * (1 - echo * 0.12);
+        const outer = (v, delta) => [w.x + Math.cos(v.a) * (v.r + delta), w.y + Math.sin(v.a) * (v.r + delta) * 0.83];
+        polygon(ctx, [outer(p, -p.thickness), outer(q, -q.thickness), outer(q, q.thickness), outer(p, p.thickness)], `rgba(52,166,168,${alpha})`);
+        if (broken > 0.62) {
+          ctx.beginPath();
+          ctx.moveTo(...outer(p, -p.thickness * 0.5));
+          ctx.lineTo(...outer(q, -q.thickness * 0.5));
+          ctx.lineWidth = 0.55;
+          ctx.strokeStyle = `rgba(121,211,196,${fade * (broken - 0.62) * 0.6})`;
+          ctx.stroke();
+        }
+        // Warm, directional reflections are tiny and discontinuous.
+        const golden = Math.pow(Math.max(0, Math.cos(a + 2.2)), 22);
+        const glintBreak = Math.sin(a * 13 + w.seed + echo * 2) * 0.5 + 0.5;
+        if (golden > 0.04 && glintBreak > 0.2) {
+          const thickness = (0.4 + glintBreak * 1.3) * golden;
+          polygon(ctx, [outer(p, -thickness), outer(q, -thickness), outer(q, thickness), outer(p, thickness)], `rgba(246,193,104,${fade * golden * (0.35 + glintBreak * 0.65)})`);
+        }
+      }
+    }
+
+    function drawWave(w) {
+      const age = time - w.start;
+      const fade = Math.exp(-age * 4.5) * w.power;
+      if (fade > 0.01) {
+        const dent = ctx.createRadialGradient(w.x - 1, w.y - 1, 0, w.x, w.y, 14 + age * 16);
+        dent.addColorStop(0, `rgba(0,13,22,${fade * 0.6})`);
+        dent.addColorStop(0.6, `rgba(0,18,27,${fade * 0.35})`);
+        dent.addColorStop(1, 'rgba(0,18,27,0)');
+        ctx.fillStyle = dent;
+        ctx.fillRect(w.x - 30, w.y - 30, 60, 60);
+      }
+      const echoes = w.drag ? 2 : 4;
+      for (let echo = 0; echo < echoes; echo++) {
+        const ringAge = age - echo * 0.24;
+        if (ringAge <= 0) continue;
+        const radius = 3 + ringAge * (47 - echo * 2) + 7 * (1 - Math.exp(-ringAge * 5));
+        ring(w, radius, ringAge, echo);
+      }
+    }
+
+    function render(now) {
+      if (!lastFrame) lastFrame = now;
+      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      time += dt;
+      lastFrame = now;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#062b34';
+      ctx.fillRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
+      ctx.drawImage(bed, 0, 0, W, H);
+
+      for (const p of contacts.values()) {
+        if (time - p.lastPulse > 0.8) {
+          disturb(p.x, p.y, 0.45, true);
+          p.lastPulse = time;
+        }
+      }
+      for (let i = waves.length - 1; i >= 0; i--) {
+        if (time - waves[i].start > 6.5) waves.splice(i, 1);
+      }
+      for (const w of waves) drawWave(w);
+      for (let i = flecks.length - 1; i >= 0; i--) {
+        const p = flecks[i], age = time - p.start;
+        if (age > p.life) { flecks.splice(i, 1); continue; }
+        const x = p.x + p.vx * age;
+        const y = p.y + p.vy * age + age * age * 6;
+        const s = p.size * Math.sin(age / p.life * Math.PI);
+        polygon(ctx, [[x, y - s], [x + s, y], [x, y + s], [x - s, y]], `rgba(239,190,104,${(1 - age / p.life) * 0.75})`);
+      }
+      pads.forEach(drawPad);
+      ctx.globalAlpha = 0.55;
+      ctx.drawImage(grain, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+      frame = requestAnimationFrame(render);
+    }
+
+    function point(event) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: (event.clientX - rect.left - offsetX) / scale,
+               y: (event.clientY - rect.top - offsetY) / scale };
+    }
+
+    canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      event.preventDefault();
+      canvas.setPointerCapture(event.pointerId);
+      const p = point(event);
+      contacts.set(event.pointerId, { ...p, distance: 0, lastPulse: time });
+      disturb(p.x, p.y, 1);
+    });
+
+    canvas.addEventListener('pointermove', event => {
+      const contact = contacts.get(event.pointerId);
+      if (!contact) return;
+      const events = event.getCoalescedEvents ? event.getCoalescedEvents() : [event];
+      for (const sample of events.length ? events : [event]) {
+        const p = point(sample);
+        const dx = p.x - contact.x, dy = p.y - contact.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance > 0) {
+          // Emit by distance, so even a fast drag leaves a continuous gesture.
+          let along = 19 - contact.distance;
+          while (along <= distance) {
+            const ratio = along / distance;
+            disturb(contact.x + dx * ratio, contact.y + dy * ratio, 0.63, true);
+            contact.lastPulse = time;
+            along += 19;
+          }
+          contact.distance = (contact.distance + distance) % 19;
+        }
+        contact.x = p.x; contact.y = p.y;
+      }
+    });
+
+    function release(event) {
+      contacts.delete(event.pointerId);
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    }
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('lostpointercapture', event => contacts.delete(event.pointerId));
+    window.addEventListener('blur', () => contacts.clear());
+    canvas.addEventListener('keydown', event => {
+      if ((event.code === 'Space' || event.code === 'Enter') && !event.repeat) {
+        event.preventDefault();
+        disturb(W * 0.5, H * 0.5, 1);
+      }
+    });
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      scale = Math.max(rect.width / W, rect.height / H);
+      offsetX = (rect.width - W * scale) / 2;
+      offsetY = (rect.height - H * scale) / 2;
+      makeBed();
+    }
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        hiddenAt = performance.now();
+        cancelAnimationFrame(frame);
+        contacts.clear();
+      } else {
+        time += Math.max(0, (performance.now() - hiddenAt) / 1000);
+        lastFrame = 0;
+        frame = requestAnimationFrame(render);
+      }
+    });
+    resize();
+    // One opening ripple reveals the interaction; the pond then becomes still.
+    disturb(390, 264, 0.8);
+    frame = requestAnimationFrame(render);
+  })();
+  </script>
+</body>
+</html>

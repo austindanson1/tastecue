@@ -1,0 +1,111 @@
+{
+  "aurora": {
+    "year": 2006,
+    "title": "Aurora over Bear Lake",
+    "author": "US Air Force, Senior Airman Joshua Strang",
+    "license": "Public domain",
+    "terms": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+    "sha256": "bf2577addb77b6ddd42f0d52ad312ac7474c69686a20b07a9bbdbc999ed00d9b"
+  },
+  "tower": {
+    "year": 2007,
+    "title": "Broadway Tower",
+    "author": "Newton2, cropped by Yummifruitbat",
+    "license": "CC BY 2.5",
+    "terms": "https://creativecommons.org/licenses/by/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:Broadway_tower_edit.jpg",
+    "sha256": "c7500f206890603625ea41bdc9b6e5e1a66ef273b5fe0fe00f74967ba99d5516"
+  },
+  "horses": {
+    "year": 2008,
+    "title": "Horses on Bianditz",
+    "author": "Mikel Ortega, retouched by Richard Bartz",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Biandintz_eta_zaldiak_-_modified2.jpg",
+    "sha256": "2aefa605f7ee9dad77c436afe5ab1ab81fe7829adbee8dd9e93099b4ffe9509c"
+  },
+  "laser": {
+    "year": 2010,
+    "title": "Laser Towards Milky Way’s Centre",
+    "author": "ESO/Yuri Beletsky",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Laser_Towards_Milky_Ways_Centre.jpg",
+    "sha256": "863070a3c807c40ddd39349ddc22108f7a4ab444a75d3c27afc23114b0e46d1c"
+  },
+  "pluto": {
+    "year": 2015,
+    "title": "Pluto in enhanced color",
+    "author": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute",
+    "license": "Public domain",
+    "terms": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Pluto-01_Stern_03_Pluto_Color_TXT.jpg",
+    "sha256": "873796fc3264c6e931eef136439f6429916e543658b17e672ab21dfb7119a3a1"
+  },
+  "ravens": {
+    "year": 2016,
+    "title": "Jubilee and Munin",
+    "author": "© User:Colin / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jubilee_and_Munin,_Ravens,_Tower_of_London_2016-04-30.jpg",
+    "sha256": "01f2615320c98ca48fdc88361b9db2bab60a2792711b23eeafd15dd60b754644"
+  },
+  "frogs": {
+    "year": 2017,
+    "title": "Two frogs on a branch",
+    "author": "Renato Augusto Martins",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Perereca-macaco_-_Phyllomedusa_rohdei.jpg",
+    "sha256": "2b6085437dd89ea3f482709dd2314b409d4e5df21579ac0843160ec1e4d00178"
+  },
+  "storm": {
+    "year": 2018,
+    "title": "Evolution of a Tornado",
+    "author": "JasonWeingart",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Evolution_of_a_Tornado.jpg",
+    "sha256": "e410b7b055c3c5150986dcebebae453d413afa7cff9f1d645cd4e41172ea9115"
+  },
+  "kingfisher": {
+    "year": 2020,
+    "title": "Kingfisher hunting in the Po Valley",
+    "author": "Luca Casale",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-_Riserve_naturali_e_aree_contigue_della_fascia_fluviale_del_Po.jpg",
+    "sha256": "a29fadb7eaed41abe2216920d2218e55b97284726849e7ace8005f59f2cbd5f7"
+  },
+  "church": {
+    "year": 2021,
+    "title": "Saint John Church of Sohrol",
+    "author": "Farzin Izaddoust dar",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Holy_SURP_Hovhannes_Church.jpg",
+    "sha256": "1eb55a8b98cdd86779a91bf97606002176deaf4ac20785a1c6ca833f797d9ad4",
+    "metadata": "Contact address omitted from the Artist field. Original image pixels and copyright notice retained."
+  },
+  "mist": {
+    "year": 2022,
+    "title": "Morning on Taudaha Lake",
+    "author": "Prasan Shrestha",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo,_Egretta_garzetta_and_Mareca_strepera_in_Taudha_Lake.jpg",
+    "sha256": "d0cdd680b3dcafc1871b27d1309848bde231037bae3ecae8d124894d41d72eed"
+  },
+  "incense": {
+    "year": 2023,
+    "title": "Incense in Vietnam",
+    "author": "Trantuanviet (Vietsui)",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Incense_in_Vietnam.jpg",
+    "sha256": "762ddb3b727e84ce50781b24f587d502447f006c34dc9aabb8dee8e4728baa79"
+  }
+}

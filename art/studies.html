@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><title>Original interface studies</title>
+<style>
+@font-face {font-family:Inter;src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')}
+*{box-sizing:border-box}
+body{margin:0;font:16px Inter;color:#121520}
+section{width:1200px;height:584px;position:relative;overflow:hidden;display:grid;place-items:center}
+svg{flex-shrink:0}
+.player{background:center 45%/cover url('dusk.webp')}
+.deck{color:white;width:658px;position:relative;top:17px;border-radius:46px;padding:33px 39px 29px;
+  background:linear-gradient(120deg,#eff3ff4a,#1719472b 46%,#c8d0ff1c),#21306335;
+  border:1.8px solid #ffffff78;box-shadow:inset 0 2px 2px #ffffff40,inset -1px 0 1px #fff3,0 22px 68px -10px #03143880,0 2px 5px #2a244a1a;
+  backdrop-filter:blur(31px) saturate(1.29)}
+.main{display:flex;gap:23px;align-items:center}
+.album{background:radial-gradient(closest-side at 44% 37%,#fff9bc 8%,#ffc773 24%,#fe8455 45%,#e05e5c 61%,#a55782 80%,#674988 104%,#3d357d 130%,#30296a 155%,#102050 211%);
+width:99px;height:99px;border-radius:17px;box-shadow:0 3px 16px #0f204750,inset 0 0 0 1px #ffffff4d;position:relative;overflow:hidden}
+.album::after,.print:after,.orb:after{content:'';position:absolute;inset:0;opacity:.21;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='201' height='201'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
+.name{font-size:35px;font-weight:585;letter-spacing:-1.2px;line-height:1.27;text-shadow:0 1px 3px #33284622}
+.artist{font-size:23px;opacity:.84;font-weight:430;letter-spacing:-.5px;margin-top:6px}
+.like{margin:0 4px 0 auto}
+.track{background:#e4ecff47;margin-top:35px;height:7px;border-radius:8px;}
+.track div{background:white;border-radius:8px;width:38%;height:100%;box-shadow:0 0 10px #fff4}
+.time{display:flex;justify-content:space-between;font-size:18px;font-weight:510;opacity:.79;margin-top:9px;font-variant-numeric:tabular-nums}
+.buttons{display:flex;justify-content:center;align-items:center;gap:64px;margin-top:-6px;position:relative}
+.play{width:85px;height:85px;border-radius:50%;background:#ffffff27;display:grid;place-items:center;box-shadow:0 2px 9px #1724561a,inset 0 0 0 1.5px #fff6}
+.eq{display:flex;height:33px;gap:4px;align-items:center;margin-right:9px}
+.eq span{width:4.5px;background:#fffe;border-radius:4px}
+.print{background:#f4f1df;color:#193322;display:block;place-items:normal;padding:37px 58px}
+.print header{font: 22px Inter;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;border-bottom:2px solid}
+.print h1{font: 260px/1 'Times New Roman',serif;letter-spacing:-17px;margin:7px 0 2px -13px}
+.print header,.print footer,.print hr{width:100%}.print h1{white-space:nowrap}.print h1 span{font-style:italic;font-weight:400}
+.print footer{display:flex;align-items:stretch;gap:35px}
+.print hr{border:0;border-top:2px solid;margin:0 0 25px}
+.print footer>div{width:45%;font: 36px/1.12 'Times New Roman',serif;}
+.print footer label{font-size:21px;line-height:1.3}
+.burst{position:absolute;right:49px;bottom:24px;transform:scale(.76);width:259px;height:204px}
+.burst i{position:absolute;width:250px;height:44px;left:5px;top:83px;border-radius:100%;background:#ed4b20;transform-origin:center;mix-blend-mode:multiply}
+.graph{background:radial-gradient(ellipse at 3% 45%,#485b4f66,transparent 74%),linear-gradient(120deg,#21302e,#121b22 95%)}
+.graph>div{color:#e6ede9;background:linear-gradient(130deg,#141b1c,#0c1112);box-shadow:0 35px 90px -28px #040709aa,inset 0 1px 0 #fff2;border-radius:35px;width:675px;padding:38px 45px 30px}
+.graph header{font-size:26px;display:flex;justify-content:space-between;align-items:center;font-weight:500;letter-spacing:-.5px}
+.graph header span{font-size:18px;color:#afbbba}
+.graph b{font-size:63px;font-weight:510;letter-spacing:-2px}
+.graph em{font-size:21px;font-weight:460;font-style:normal;color:#bdfda0;letter-spacing:0;margin-left:20px}
+.bars{display:flex;gap:14px;align-items:end;margin:30px 0 18px;padding-bottom:7px;border-bottom:1px solid #53605a77}
+.bars div{flex:auto;border-radius:9px 9px 1px 1px;background:linear-gradient(#baff8a,#7cc87d98)}
+.days{display:flex;justify-content:space-between;padding:0 16px;font-size:17px;color:#acbdb6}
+.command{background:#ff7951; background-image:radial-gradient(ellipse at 20% 20%,#ffc37d,transparent 60%),radial-gradient(ellipse at 85% 70%,#e65036,transparent 46%)}
+.command article{width:735px;background:#fffaf5;border:1px solid #67432730;border-radius:30px;box-shadow:0 45px 70px -30px #6f241d91,0 3px 10px -4px #58140940;padding:13px 13px 12px;letter-spacing:-.65px}
+.command header{padding:18px 20px 30px;font-size:30px;display:flex;align-items:center;gap:18px}
+.command h3{font-weight:540;margin:4px 21px 15px;font-size:19px;color:#715e53;letter-spacing:0}
+.command label{padding:19px 22px;font-size:25px;display:flex;gap:17px;align-items:center;font-weight:490}
+.command label:first-of-type{background:#ffe7da;border-radius:15px}
+kbd{margin-left:auto;font:20px Inter,sans-serif;color:#745746}
+.orb{background:#eeeaff;position:absolute}
+</style>
+<section class="player">
+ <div class="deck">
+  <div class="main"><div class="album"></div><div><div class="name">Afterglow</div><div class="artist">Luna Vale</div></div>
+    <div class="like"><svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><path d="M20.5 5.4C18 2.8 14.2 3.5 12 6.1 9.8 3.5 6 2.8 3.5 5.4c-2.6 2.7-1.8 6.1.8 8.9L12 21l7.7-6.7c2.6-2.8 3.4-6.2.8-8.9Z"/></svg></div>
+  </div>
+  <div class="track"><div></div></div>
+  <div class="time"><span>1:24</span><span>−2:18</span></div>
+  <div class="buttons">
+    <svg width="46" height="38" viewBox="0 0 46 38" fill="white"><path d="M21 3Q26 0 26 6V15L40 4Q45 1 45 7V31Q45 37 40 34L26 23V32Q26 38 21 35L2 22Q-2 19 2 16Z"/></svg>
+    <div class="play"><svg width="40" height="38" viewBox="0 0 40 38" fill="white"><rect width="11" height="36" x="4" y="1" rx="3"/><rect width="11" height="36" x="25" y="1" rx="3"/></svg></div>
+    <svg width="46" height="38" viewBox="0 0 46 38" fill="white" style="transform:rotate(180deg)"><path d="M21 3Q26 0 26 6V15L40 4Q45 1 45 7V31Q45 37 40 34L26 23V32Q26 38 21 35L2 22Q-2 19 2 16Z"/></svg>
+  </div>
+ </div>
+</section>
+<section class="print">
+ <header><span>VOL. 03</span><span>Journal of urban botany</span><span>Summer edition</span></header>
+ <h1>Field <span>Notes</span></h1><hr>
+ <footer><div>Small discoveries from the<br>edges of the city</div><label>Roadside gardens<br>Dormant seeds<br>Wild grasses</label></footer>
+ <div class="burst"></div>
+</section>
+<section class="graph"><div><header>Weekly activity<span>Dec 7 – 13 ⌄</span></header><p><b>38.4 km</b><em>↗ 12% this week</em></p><div class="bars"></div><div class="days"></div></div></section>
+<section class="command"><article>
+<header><svg width="30" height="30" viewBox="0 0 24 24" stroke="#2a221c" stroke-width="2" fill="none"><circle cx="10" cy="10" r="8"/><path d="M16 16L22 22"/></svg>New<span style="height:32px;border-left:2px solid #dc4d14;margin-left:-16px"></span></header><h3>Create</h3>
+<label><svg width="27" height="27" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M5 3h10l4 4v14H5zM9 12h6m-6 4h5M14 3v5h5"/></svg>New document<kbd>⌘ N</kbd></label>
+<label><svg width="27" height="27" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 5h7l3 3h10v12H2z"/></svg>New folder<kbd>⇧ ⌘ N</kbd></label>
+<label><svg width="27" height="27" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m0-11h12"/></svg>New workspace<kbd>⌥ ⌘ N</kbd></label>
+</article></section>
+<script>
+for (let i=0;i<10;i++) document.querySelector('.burst').innerHTML+='<i style="transform:rotate('+18*i+'deg)"></i>';
+const heights=[53,75,68,91,64,38,69,82,112,99,54,39,78,122,152,137,105,130,72,66,95];
+for (const height of heights) document.querySelector('.bars').innerHTML+='<div style="height:'+height+'px"></div>';
+for (const day of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']) document.querySelector('.days').innerHTML+='<span>'+day+'</span>';
+</script>
+</html>

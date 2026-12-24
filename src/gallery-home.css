@@ -1,0 +1,667 @@
+.gh-home {
+  isolation: isolate;
+}
+.gh-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 23px;
+  min-height: 68px;
+}
+.gh-heading h1 {
+  font-size: clamp(31px, 3.35vw, 43px);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  color: #0a172b;
+}
+.gh-heading p {
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 8px;
+  color: #395676;
+}
+.gh-heading .ribbon {
+  position: absolute;
+  right: 1.8%;
+  top: 50%;
+  transform: translateY(-50%) rotate(3deg);
+  width: 46%;
+  z-index: -1;
+  pointer-events: none;
+}
+.gh-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.gh-grid > * {
+  min-width: 0;
+}
+.gh-card,
+.gh-create,
+.gh-game {
+  border-radius: 21px;
+  box-shadow:
+    inset 0 1px #fff,
+    0 5px 16px -9px #1838613d;
+  border: 1px solid #bdd6ec;
+  position: relative;
+}
+.gh-card {
+  padding: 9px;
+  background: linear-gradient(160deg, #fff, #f8fbff);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.gh-card:focus-within {
+  outline: 3px solid #537fda;
+  outline-offset: 3px;
+}
+.gh-card .gh-caption:focus-visible {
+  outline: none;
+}
+.gh-cover {
+  border-radius: 13px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1.64;
+  background: #e3effe;
+  min-height: 0;
+}
+.gh-photos,
+.gh-empty,
+.gh-poem {
+  position: absolute;
+  inset: 0;
+}
+.gh-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 4px;
+}
+.gh-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-width: 0;
+  min-height: 0;
+  object-position: center 34%;
+}
+.gh-photos.gh-count-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.gh-photos.gh-count-3 {
+  grid-template-columns: 1.55fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.gh-count-3 img:first-child {
+  grid-row: 1 / span 2;
+}
+.gh-poem {
+  background:
+    radial-gradient(ellipse at right top, #fffdf4aa, transparent 72%),
+    linear-gradient(125deg, #ffeed1, #ffdab5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(14px, 2vw, 29px);
+  color: #422815;
+  gap: 11px;
+}
+.gh-poem svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+  flex: none;
+  color: #9d5b27;
+}
+.gh-poem p {
+  font:
+    clamp(16px, 1.54vw, 21px)/1.38 Charter,
+    Georgia,
+    serif;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+  letter-spacing: -0.016em;
+}
+.gh-empty {
+  display: grid;
+  place-items: center;
+}
+.gh-empty svg {
+  width: 64px;
+  height: 64px;
+  color: #519ad8;
+  fill: #a3d4fa;
+  stroke-width: 1.2;
+}
+.gh-caption {
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 15px 10px 8px;
+  min-width: 0;
+}
+.gh-title {
+  font-size: 20px;
+  font-weight: 670;
+  line-height: 1.23;
+  letter-spacing: -0.035em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.gh-title small {
+  font:
+    580 11px/1.3 'Inter',
+    sans-serif;
+  letter-spacing: 0;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: #e4effc;
+  color: #29588b;
+}
+.gh-meta {
+  display: block;
+  font-size: 13px;
+  color: #506782;
+  margin-top: 5px;
+  font-weight: 450;
+  line-height: 1.36;
+}
+.gh-caption > svg {
+  flex: none;
+  color: #456893;
+  stroke-width: 1.7;
+  width: 20px;
+  height: 20px;
+}
+.gh-create {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 224px;
+  border: 1.5px dashed #719dce;
+  color: #225787;
+  background: #f8fcff70;
+  font-size: 18px;
+  font-weight: 595;
+  gap: 10px;
+  letter-spacing: -0.025em;
+}
+.gh-create svg {
+  width: 44px;
+  height: 44px;
+}
+.gh-game {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 35% 0, #fff7, transparent 88%),
+    linear-gradient(116deg, #dfedff 0, #dadbff 50%, #c5b8fc 100%);
+  border-color: #b3b8ef;
+  min-height: 240px;
+  padding: 0;
+  text-align: left;
+}
+.gh-copy {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(19px, 2.5vw, 33px);
+  z-index: 2;
+}
+.gh-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 580;
+  color: #5337a7;
+}
+.gh-kicker svg {
+  width: 21px;
+  height: 21px;
+}
+.gh-copy b {
+  font-size: clamp(21px, 2.11vw, 28px);
+  font-weight: 675;
+  letter-spacing: -0.05em;
+  line-height: 1.13;
+}
+.gh-copy b + span {
+  color: #354570;
+  font-size: clamp(14px, 1.37vw, 17px);
+  line-height: 1.5;
+  text-wrap: pretty;
+  max-width: 18em;
+}
+.gh-copy em {
+  font-family: Charter, Georgia, serif;
+  font-size: 1.14em;
+  line-height: 1;
+  color: #4b2c95;
+}
+.gh-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: linear-gradient(#283248, #0c1426);
+  border: 1px solid #111928;
+  border-radius: 11px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #fff;
+  font-weight: 550;
+  margin-top: 4px;
+}
+.gh-play svg {
+  height: 16px;
+  width: 16px;
+}
+.gh-deck {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  isolation: isolate;
+}
+.gh-deck img {
+  position: absolute;
+  display: block;
+  top: 15%;
+  left: 0;
+  width: 51%;
+  height: 68%;
+  object-fit: cover;
+  border: 5px solid #fff;
+  border-radius: 15px;
+  box-shadow: 0 12px 22px -9px #2b125382;
+  transform: rotate(-10deg);
+}
+.gh-deck img + img {
+  top: 21%;
+  left: 37%;
+  transform: rotate(9deg);
+  object-position: 48% 50%;
+}
+.gh-deck > svg {
+  position: absolute;
+  color: #5929ac;
+  fill: #cfb6ff;
+  right: 6%;
+  top: 7%;
+  width: 14%;
+  height: auto;
+  stroke-width: 1.35;
+  filter: drop-shadow(0 1px white);
+}
+.gh-back {
+  gap: 5px;
+  margin-left: 7px;
+}
+.gh-back svg {
+  width: 17px;
+  height: 17px;
+}
+.pg-pic > div p {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+@media (hover: hover) {
+  .gh-card:hover,
+  .gh-create:hover,
+  .gh-game:hover {
+    border-color: #7ca5df;
+    box-shadow:
+      inset 0 1px white,
+      0 9px 20px -10px #31397557;
+  }
+  .gh-create:hover {
+    background: #f6fcff;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .gh-card,
+  .gh-create,
+  .gh-game,
+  .gh-deck img {
+    transition:
+      transform 0.22s ease-out,
+      border-color 0.22s,
+      box-shadow 0.22s;
+  }
+  .gh-card:hover,
+  .gh-game:hover,
+  .gh-create:hover {
+    transform: translateY(-2px);
+  }
+  .gh-game:hover img:first-child {
+    transform: translate(-5px, -2px) rotate(-13deg);
+  }
+  .gh-game:hover img + img {
+    transform: translate(4px, -3px) rotate(12deg);
+  }
+}
+@media (max-width: 1020px) {
+  .gh-grid {
+    gap: 14px;
+  }
+  .gh-heading {
+    margin-top: 0;
+  }
+  .gh-caption {
+    padding: 12px 6px 7px;
+  }
+  .gh-title {
+    font-size: 17px;
+    gap: 5px;
+  }
+  .gh-meta {
+    font-size: 12px;
+  }
+  .gh-cover {
+    aspect-ratio: 1.33;
+  }
+  .gh-game {
+    grid-template-columns: 1.23fr 1fr;
+    min-height: 218px;
+  }
+  .gh-create {
+    min-height: 190px;
+  }
+  .gh-copy {
+    gap: 9px;
+    padding: 19px;
+  }
+  .gh-poem {
+    padding: 16px;
+  }
+  .gh-deck img {
+    height: 56%;
+    top: 18%;
+  }
+  .gh-deck img + img {
+    top: 27%;
+  }
+  .gh-deck > svg {
+    top: 14%;
+  }
+}
+@media (max-width: 790px) {
+  .gh-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gh-heading .ribbon {
+    width: 40%;
+    right: 2%;
+  }
+  .gh-cover {
+    aspect-ratio: 1.5;
+  }
+  .gh-poem {
+    gap: 6px;
+  }
+  .gh-deck img {
+    height: 67%;
+    top: 12%;
+  }
+  .gh-deck img + img {
+    top: 21%;
+  }
+  .gh-deck > svg {
+    top: 6%;
+  }
+  .gh-heading p {
+    font-size: 14px;
+    max-width: 21em;
+  }
+}
+@media (max-width: 560px) {
+  .gh-heading {
+    margin: 0 0 17px;
+  }
+  .gh-heading p {
+    font-size: 13px;
+    max-width: 19em;
+    margin-top: 5px;
+  }
+  .gh-heading .ribbon {
+    width: 45%;
+    right: 1%;
+    top: 29%;
+  }
+  .gh-grid {
+    gap: 11px;
+  }
+  .pg-root .fd-sign:has(.gh-back) b {
+    display: none;
+  }
+  .gh-create {
+    font-size: 15px;
+    min-height: 172px;
+    gap: 7px;
+  }
+  .gh-create svg {
+    width: 33px;
+    height: 33px;
+  }
+  .gh-card {
+    padding: 6px;
+  }
+  .gh-card,
+  .gh-create,
+  .gh-game {
+    border-radius: 16px;
+  }
+  .gh-cover {
+    aspect-ratio: 1.2;
+    border-radius: 11px;
+  }
+  .gh-title {
+    font-size: 16px;
+  }
+  .gh-title small {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+  .gh-meta {
+    font-size: 11px;
+  }
+  .gh-caption {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 10px 5px 6px;
+  }
+  .gh-caption > svg {
+    display: none;
+  }
+  .gh-copy {
+    padding: 16px;
+    gap: 9px;
+  }
+  .gh-copy b {
+    font-size: 21px;
+  }
+  .gh-deck img {
+    height: 54%;
+    top: 19%;
+    border-width: 3px;
+    border-radius: 9px;
+    width: 58%;
+  }
+  .gh-deck img + img {
+    left: 30%;
+    top: 27%;
+  }
+  .gh-deck > svg {
+    top: 13%;
+    width: 21%;
+  }
+  .gh-poem {
+    padding: 10px;
+  }
+  .gh-poem p {
+    font-size: 15px;
+    line-height: 1.26;
+  }
+  .gh-poem svg {
+    width: 15px;
+    height: 15px;
+  }
+  .gh-play {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .gh-game {
+    min-height: 196px;
+  }
+  .gh-back {
+    font-size: 12px;
+    margin-left: 0;
+    padding: 0 3px;
+  }
+}
+@media (max-width: 387px) {
+  .gh-create {
+    font-size: 14px;
+  }
+  .gh-title {
+    font-size: 15px;
+  }
+  .gh-heading .ribbon {
+    right: 3%;
+  }
+  .gh-heading .ribbon {
+    width: 37%;
+    top: 24%;
+  }
+  .gh-poem svg {
+    display: none;
+  }
+  .gh-grid {
+    gap: 8px;
+  }
+  .gh-deck img {
+    height: 45%;
+    top: 23%;
+  }
+  .gh-deck img + img {
+    top: 33%;
+  }
+  .gh-copy {
+    padding: 13px;
+  }
+  .gh-deck svg {
+    top: 17%;
+  }
+}
+@media (min-width: 791px) {
+  .gh-game:nth-child(3n) {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+  }
+  .gh-game:nth-child(3n) .gh-copy {
+    padding: 0 19px 18px;
+    gap: 6px;
+    align-self: stretch;
+  }
+  .gh-game:nth-child(3n) .gh-copy b {
+    font-size: 21px;
+  }
+  .gh-game:nth-child(3n) .gh-copy b + span {
+    font-size: 14px;
+    max-width: initial;
+  }
+  .gh-game:nth-child(3n) .gh-deck {
+    width: min(62%, 200px);
+    height: 100px;
+  }
+  .gh-game:nth-child(3n) .gh-deck img {
+    height: 77%;
+    top: 10%;
+    border: 3px solid #fff;
+    border-radius: 9px;
+  }
+  .gh-game:nth-child(3n) .gh-deck img + img {
+    top: 14%;
+    left: 44%;
+  }
+  .gh-game:nth-child(3n) .gh-deck svg {
+    right: -17%;
+    top: 8%;
+  }
+  .gh-game:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+  .gh-game:nth-child(3n + 1) .gh-deck {
+    width: min(90%, 380px);
+    justify-self: end;
+  }
+}
+@media (max-width: 790px) {
+  .gh-card:nth-last-child(2):nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .gh-card:nth-last-child(2):nth-child(odd) .gh-cover {
+    width: 48%;
+    aspect-ratio: 1.38;
+  }
+  .gh-card:nth-last-child(2):nth-child(odd) .gh-caption {
+    align-items: center;
+    padding-left: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .gh-heading .ribbon {
+    top: 17%;
+    width: 37%;
+    right: 2%;
+  }
+  .gh-heading p {
+    max-width: 21em;
+    text-wrap: balance;
+  }
+}
+.gh-photos.gh-vertical.gh-count-3 {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gh-photos.gh-vertical img {
+  object-fit: contain;
+  object-position: center;
+  grid-row: auto;
+}
+.gh-photos.gh-vertical {
+  background: linear-gradient(135deg, #dae6f1, #c5d2ec);
+  padding: 0 3px;
+}

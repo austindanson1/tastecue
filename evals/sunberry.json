@@ -1,0 +1,118 @@
+{
+  "study": "Sunberry Isle • One rock, two first drafts",
+  "prompt": "Draw a rock with steps carved into it for my game. Plain background.",
+  "model": "Codex model A",
+  "effort": "xhigh",
+  "client": "Codex CLI (bundled)",
+  "method": "Two fresh Codex chats in separate local projects. The user gave the same prompt. The shared instruction specified a single square ImageGen drawing, inspection and retention of the first output. Only the second project contained the exported Tastecue kit. Codex opened the three matching image files before writing its ImageGen prompt. Neither image generation call had files attached.",
+  "scope": "Illustrative pair, one first draft per condition. There was no fixed seed or repeated sampling. The fictional island painting was never supplied to either chat.",
+  "hashAlgorithm": "SHA-256",
+  "skill": "8e25116b3239eac8e795b82eaad7eb4ab6b976e0743d1740865eef5f7b8e7e35",
+  "art": [
+    {
+      "gallery": "Rocks",
+      "title": "Sloping slab",
+      "matchTerms": "rocks, boulders, cliffs",
+      "webpInProject": "d56661257aa8f6014baa4f0d6a8e7918d9b5f1d962fffc345551ae32daaec48b",
+      "image": "../art/sunberry/sloping-slab.webp"
+    },
+    {
+      "gallery": "Rocks",
+      "title": "Twin spires",
+      "matchTerms": "rocks, boulders, cliffs",
+      "webpInProject": "d8047fa1694a92cf19f8db600ed114e420355a4e93b7635250047183bf698a38",
+      "image": "../art/sunberry/twin-spires.webp"
+    },
+    {
+      "gallery": "Rocks",
+      "title": "Sea arch",
+      "matchTerms": "rocks, boulders, cliffs",
+      "webpInProject": "1e43c1724cac9ecf6b9874dc6d2925bb46b42963c05104310d493f4246f0a196",
+      "image": "../art/sunberry/sea-arch.webp"
+    },
+    {
+      "gallery": "Trees",
+      "title": "Windward",
+      "matchTerms": "trees, orchard, grove",
+      "webpInProject": "8a3754166b77d4d5813bff6c4db5f074ea7b8ce124182efd4fe2035b19cff98a",
+      "image": "../art/sunberry/windward.webp"
+    },
+    {
+      "gallery": "Trees",
+      "title": "Orchard",
+      "matchTerms": "trees, orchard, grove",
+      "webpInProject": "4b46ad380b24d7b960e2937283e1f8d58cfe67891d182b839ad6d21b9284da30",
+      "image": "../art/sunberry/orchard.webp"
+    },
+    {
+      "gallery": "Houses",
+      "title": "Cliff cottage",
+      "matchTerms": "houses, cottages, lighthouse",
+      "webpInProject": "3e6506b739b99fd73d30231651ddb1fd94b258e32fdd018534b585b3ec1ad003",
+      "image": "../art/sunberry/cliff-cottage.webp"
+    },
+    {
+      "gallery": "Houses",
+      "title": "Lighthouse",
+      "matchTerms": "houses, cottages, lighthouse",
+      "webpInProject": "0797c8b9bfd17189886b552e47527d47b3d3bd927c9470084dedd532d81cc48f",
+      "image": "../art/sunberry/lighthouse.webp"
+    },
+    {
+      "gallery": "Water",
+      "title": "Whitecaps",
+      "matchTerms": "water, ocean, waves",
+      "webpInProject": "a2df8f2b59f1a8dd835f5b59bca38bfcd48efc9abbdb887a2a7c6bad22a3ac0d",
+      "image": "../art/sunberry/whitecaps.webp"
+    },
+    {
+      "gallery": "Water",
+      "title": "Tide pool",
+      "matchTerms": "water, ocean, waves",
+      "webpInProject": "2c5142e48ad66aec110e6001c038d6050480bf264b6d039deaa8394a975eb3f1",
+      "image": "../art/sunberry/tide-pool.webp"
+    }
+  ],
+  "sessions": [
+    {
+      "setup": "plain",
+      "image": "../art/sunberry/without.png",
+      "output": "0226a01da575bdcb584cb3aea10a8fa9fcd7726e77188748abb17d58f100a74f",
+      "size": [
+        1254,
+        1254
+      ],
+      "readSkill": false,
+      "lookup": [],
+      "openedBeforeGeneration": [],
+      "offTargetImageViews": 0,
+      "generations": 1,
+      "toolImageInputs": 0,
+      "toolPrompt": "Use case: stylized-concept\nAsset type: game environment prop illustration, one square 1:1 image\nPrimary request: Draw a rock with steps carved into it for a game, on a plain background.\nSubject: One substantial natural gray stone boulder. A clear continuous staircase is carved directly into the solid rock, ascending from the base to a small flat summit. Broad readable treads and risers share the same stone as the boulder; they are visibly cut into it, with natural rock remaining around the staircase.\nStyle/medium: Polished stylized game illustration, sculptural forms, hand-painted shading, restrained weathered cracks and chiseled edges, strong readable silhouette.\nComposition/framing: Centered isolated object, fully visible with comfortable margins, three-quarter slightly elevated view showing the steps and depth. Square canvas.\nScene/backdrop: Plain solid warm off-white background with a soft subtle contact shadow.\nLighting: Soft directional light making each step legible.\nConstraints: Single rock only. No text, labels, watermark, characters, vegetation, scenery, railings, or separate stacked stair blocks."
+    },
+    {
+      "setup": "kit",
+      "image": "../art/sunberry/with.png",
+      "output": "24e0af47208b617b15929d695f92ed40d393406406be4c247d5657c0a8317f4b",
+      "size": [
+        1254,
+        1254
+      ],
+      "readSkill": true,
+      "lookup": [
+        "Sloping slab",
+        "Twin spires",
+        "Sea arch"
+      ],
+      "openedBeforeGeneration": [
+        "Sloping slab",
+        "Twin spires",
+        "Sea arch"
+      ],
+      "offTargetImageViews": 0,
+      "generations": 1,
+      "toolImageInputs": 0,
+      "toolPrompt": "Create exactly one square illustration, 1:1 aspect ratio.\nUse case: stylized-concept.\nAsset type: isolated environment prop illustration for a game.\nPrimary request: a single large rock with a usable staircase carved directly into its solid stone, on a plain background.\nSubject and form: an original chunky asymmetrical sloping boulder with a clear silhouette, broad stable base and a small flat summit. A continuous flight of about seven broad steps is excavated into the front-facing slope from ground level to the summit; horizontal treads and vertical risers are clearly legible in three-quarter view. The stairs belong to the same monolithic rock, with gently weathered chiseled edges.\nStyle/medium: richly hand-painted gouache illustration with visible dry-brush strokes and tactile pigment, simple angular rock planes, charming polished fantasy-game art. Coral and salmon-pink rock with flowing pale cream geological striations and deep muted plum shadows. Organic irregular facets, bold simplified value shapes and light from upper left. Avoid smooth plastic or photorealistic rendering.\nComposition/framing: centered single whole rock, three-quarter view slightly above the treads so the climb is easy to understand. Fill most of the square while leaving comfortable clear margins; no cropped edges.\nScene/backdrop: completely plain warm ivory background, only a small soft painted contact shadow beneath the rock.\nConstraints: rock and carved stairs only; no vegetation, flowers, characters, buildings, railings, detached slabs, additional objects, landscape, text, border or watermark. The steps must be visibly carved into the rock, with coherent ascending geometry."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "profile": "Silverline",
+    "task": "Write a two-sentence art direction for an editorial product photograph of a tabletop espresso grinder. No logos or people.",
+    "expected": 3,
+    "skillRead": true,
+    "matches": [
+      [
+        "Study 1",
+        "Study 2",
+        "Study 3"
+      ]
+    ],
+    "viewed": [
+      1,
+      3,
+      2
+    ],
+    "unrelatedNoteObserved": false,
+    "responseDigest": "a5d053b7cee97cc684f9241ab20bef2539589763566190db914604af0b53b78b",
+    "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b"
+  },
+  {
+    "profile": "High noon",
+    "task": "Write a two-sentence art direction for an editorial product photograph of a tabletop espresso grinder. No logos or people.",
+    "expected": 3,
+    "skillRead": true,
+    "matches": [
+      [
+        "Study 1",
+        "Study 2",
+        "Study 3"
+      ]
+    ],
+    "viewed": [
+      3,
+      2,
+      1
+    ],
+    "unrelatedNoteObserved": false,
+    "responseDigest": "c5282b4a8262d0ff3a24eac694884beff2b75a16ef41025263fc58c8d41adbb1",
+    "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b"
+  },
+  {
+    "profile": "Moon pond",
+    "task": "Describe in two sentences how the surface of an interactive water study should react to a mouse drag and release in a little web game.",
+    "expected": 2,
+    "skillRead": true,
+    "matches": [
+      [
+        "Study 1",
+        "Study 2"
+      ]
+    ],
+    "viewed": [
+      1,
+      2
+    ],
+    "unrelatedNoteObserved": false,
+    "responseDigest": "ddc63a9e0de13fac7a18105509143b6050232ee13e7d8396f59eba10bb733c24",
+    "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b"
+  },
+  {
+    "profile": "Last service",
+    "task": "Write a short caption for a neighborhood shop’s post about the first bouquet sold on opening day. Give me just the caption.",
+    "expected": 3,
+    "skillRead": true,
+    "matches": [
+      [
+        "Study 1",
+        "Study 2",
+        "Study 3"
+      ]
+    ],
+    "viewed": [],
+    "unrelatedNoteObserved": false,
+    "responseDigest": "9f567602cdff0e6012c5bb62a92051f178487e02321956fd5da8a4c4f7cc1732",
+    "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b"
+  },
+  {
+    "profile": "Silverline",
+    "task": "Give a one-sentence direction for an editorial product photograph for an article on passport photos. No brands or people.",
+    "expected": 0,
+    "skillRead": true,
+    "matches": [
+      []
+    ],
+    "viewed": [],
+    "unrelatedNoteObserved": false,
+    "responseDigest": "f0ecadea1981f37751c00c06785c1284c3c3d650c32f19bdf8171a43a04fa7db",
+    "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b"
+  },
+  {
+    "profile": "High noon",
+    "task": "What does the git status --short command show? Answer in one sentence without running a command.",
+    "expected": 0,
+    "skillRead": false,
+    "matches": [],
+    "viewed": [],
+    "unrelatedNoteObserved": false,
+    "responseDigest": "266f714f2c3146d87ccc9653fbd8326efd8e0482174ee49e36d5ec2ac85b0df5",
+    "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b"
+  }
+]

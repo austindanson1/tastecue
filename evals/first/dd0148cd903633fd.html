@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164f50">
+  <meta name="description" content="A quiet, interactive study of light and water.">
+  <title>Water study</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #164f50; }
+    body { overscroll-behavior: none; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; -webkit-tap-highlight-color: transparent; }
+    .cursor {
+      position: fixed; left: 0; top: 0; width: 20px; height: 20px;
+      margin: -10px 0 0 -10px; pointer-events: none; border-radius: 50%;
+      border: 1px solid rgba(237, 255, 244, .58); opacity: 0;
+      box-shadow: 0 0 0 1px rgba(9, 53, 51, .08);
+      transition: opacity .25s, width .25s, height .25s, margin .25s, border-color .25s;
+    }
+    .cursor.pressed { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-color: rgba(244,255,246,.85); }
+    @media (pointer: fine) { canvas { cursor: none; } .cursor.visible { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { transition: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="water" aria-label="Interactive water surface. Press and drag to make ripples."></canvas>
+  <div class="cursor" aria-hidden="true"></div>
+  <script>
+  (() => {
+    'use strict';
+
+    const canvas = document.getElementById('water');
+    const cursor = document.querySelector('.cursor');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gl = canvas.getContext('webgl', {
+      alpha: false, antialias: false, depth: false, stencil: false,
+      powerPreference: 'low-power', preserveDrawingBuffer: false
+    });
+    const MAX_RIPPLES = 32;
+    const ripples = new Float32Array(MAX_RIPPLES * 4);
+    const started = performance.now();
+    const pointer = { x: 0, y: 0, sx: 0, sy: 0, down: false, pressure: 0, id: null, stamp: 0 };
+    let rippleIndex = 0, width = 780, height = 520, lastFrame = 0;
+    let render, resizeRenderer = () => {};
+    const time = () => (performance.now() - started) / 1000;
+
+    function ripple(x, y, strength, at = time()) {
+      const i = rippleIndex * 4;
+      ripples[i] = x; ripples[i + 1] = y;
+      ripples[i + 2] = at; ripples[i + 3] = strength;
+      rippleIndex = (rippleIndex + 1) % MAX_RIPPLES;
+    }
+
+    const vertexSource = `
+      attribute vec2 a_position;
+      void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
+    `;
+
+    const fragmentSource = `
+      precision highp float;
+      uniform vec2 u_resolution;
+      uniform float u_time;
+      uniform float u_motion;
+      uniform vec3 u_pointer;
+      uniform vec4 u_ripples[32];
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+      vec2 hash2(vec2 p) {
+        return fract(sin(vec2(dot(p, vec2(127.1,311.7)), dot(p,vec2(269.5,183.3)))) * 43758.5453);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        vec2 u = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1,0)), u.x),
+                   mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y);
+      }
+      float fbm(vec2 p) {
+        float f = 0.0, amplitude = 0.5;
+        for (int i = 0; i < 4; i++) {
+          f += amplitude * noise(p);
+          p = mat2(1.6,1.2,-1.2,1.6)*p + 3.71;
+          amplitude *= 0.5;
+        }
+        return f;
+      }
+      void wave(inout vec3 s, vec2 p, vec2 direction, float frequency, float amplitude, float speed) {
+        float phase = dot(p, direction)*frequency + u_time*u_motion*speed;
+        s.x += amplitude*sin(phase);
+        s.yz += direction*(frequency*amplitude*cos(phase));
+      }
+      vec3 surface(vec2 p) {
+        vec3 s = vec3(0);
+        wave(s,p,vec2(.94,.342), 14.0,.0042,.68);
+        wave(s,p,vec2(-.43,.903), 21.0,.0028,-.84);
+        wave(s,p,vec2(.66,-.751), 32.0,.0013,1.06);
+        wave(s,p,vec2(.985,.174), 43.0,.0009,-1.21);
+        wave(s,p,vec2(-.86,.51), 57.0,.00055,.73);
+        wave(s,p,vec2(.2,.98), 79.0,.00032,1.38);
+        for (int i = 0; i < 32; i++) {
+          vec4 drop = u_ripples[i];
+          float age = u_time - drop.z;
+          if (drop.w > .001 && age >= 0.0 && age < 6.0) {
+            vec2 delta = p - drop.xy;
+            float d = length(delta) + .0001;
+            float x = d - age*.31;
+            float width = .045 + age*.025;
+            float envelope = exp(-x*x/(width*width) - age*1.03);
+            float phase = x*79.0;
+            float amplitude = .0075*drop.w;
+            s.x += amplitude*envelope*cos(phase);
+            float derivative = amplitude*envelope*(-79.0*sin(phase) - 2.0*x/(width*width)*cos(phase));
+            s.yz += delta/d*derivative;
+          }
+        }
+        vec2 delta = p-u_pointer.xy;
+        float depression = exp(-dot(delta,delta)*520.0)*u_pointer.z;
+        s.x -= .011*depression;
+        s.yz += .011*1040.0*delta*depression;
+        return s;
+      }
+
+      // A softly warped moving cellular field models focused light on the bed.
+      float caustic(vec2 p, float t) {
+        vec2 cell = floor(p), f = fract(p);
+        float first = 9.0, second = 9.0;
+        for (int y = -1; y <= 1; y++) {
+          for (int x = -1; x <= 1; x++) {
+            vec2 g = vec2(float(x),float(y));
+            vec2 random = hash2(cell+g);
+            vec2 point = .5 + .34*sin(t*.37 + 6.2831853*random);
+            vec2 d = g + point - f;
+            float distance = dot(d,d);
+            if (distance < first) { second = first; first = distance; }
+            else if (distance < second) { second = distance; }
+          }
+        }
+        float edge = sqrt(second)-sqrt(first);
+        float line = exp(-edge*edge*850.0);
+        return line;
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy/u_resolution;
+        vec2 p = (gl_FragCoord.xy - .5*u_resolution)/u_resolution.y;
+        float t = u_time*u_motion;
+        vec3 field = surface(p);
+        vec2 slope = field.yz;
+        vec3 normal = normalize(vec3(-slope,1.0));
+        vec3 view = normalize(vec3(.0,-.28,1.5));
+        vec3 reflected = reflect(-view,normal);
+
+        float depth = .55 + .38*uv.y + .22*(1.0-uv.x);
+        vec2 bed = p + slope*(.13 + depth*.035);
+        float mineral = fbm(bed*6.0 + vec2(4.0,9.0));
+        float grains = noise(bed*290.0);
+        vec3 sand = mix(vec3(.58,.65,.48),vec3(.78,.77,.56),mineral);
+        sand *= .94 + .09*grains;
+        vec3 transmission = exp(-depth*vec3(2.65,.79,.57));
+        vec3 water = sand*transmission;
+        water += vec3(.014,.095,.094)*(1.0-transmission);
+
+        vec2 warp = vec2(
+          sin(bed.y*8.0+t*.29) + .43*sin(bed.x*16.0-bed.y*9.0-t*.37),
+          cos(bed.x*7.0-t*.24) + .37*cos(bed.y*14.0+bed.x*6.0+t*.31)
+        );
+        vec2 focused = bed*11.8 + warp*.73;
+        float light1 = caustic(focused,t);
+        float light2 = caustic(focused*1.63 + vec2(6.2,3.1) + warp*.3,-t*.79);
+        float focus = light1*.78 + light2*.31;
+        float broadLight = .5+.5*sin(bed.x*5.0+bed.y*3.0 + mineral*3.0);
+
+        // Soft foliage shadows and their reflection give the surface depth.
+        float canopyArea = smoothstep(.55,1.2,uv.y*.77 + (1.0-uv.x)*.70);
+        vec2 branches = bed*4.0 + vec2(-1.8,3.0) + vec2(sin(t*.12),cos(t*.10))*.035;
+        float foliage = fbm(branches + vec2(fbm(branches*1.7),0.0));
+        float shade = smoothstep(.36,.67,foliage)*canopyArea;
+        float sun = 1.0-.66*shade;
+        water *= (.75 + .29*broadLight)*sun;
+        water += vec3(.28,.40,.26)*focus*sun*(.50+.50*mineral);
+
+        vec2 skyPosition = p*1.45 + reflected.xy*2.8;
+        float skyCloud = fbm(skyPosition*2.0 + vec2(t*.016,4.0));
+        vec3 sky = mix(vec3(.31,.58,.57),vec3(.84,.90,.77),smoothstep(.27,.79,skyCloud));
+        float reflectedLeaves = smoothstep(.43,.68,fbm(skyPosition*3.3+vec2(4.0,8.0)));
+        sky = mix(sky,vec3(.025,.14,.13),reflectedLeaves*canopyArea*.83);
+        float fresnel = .035 + .965*pow(1.0-max(dot(normal,view),0.0),5.0);
+        water = mix(water,sky,fresnel + canopyArea*.11);
+
+        vec3 sunDirection = normalize(vec3(-.25,.40,1.9));
+        vec3 halfDirection = normalize(sunDirection+view);
+        float specular = pow(max(dot(normal,halfDirection),0.0),370.0);
+        float sunPath = exp(-pow((p.x-.30) - p.y*.50,2.0)*4.5);
+        water += vec3(1.0,.94,.73)*specular*sunPath*sun*.72;
+
+        // Tiny suspended glints are procedural, like every other part of the scene.
+        vec2 moteCell = floor(bed*150.0);
+        vec2 moteLocal = fract(bed*150.0)-.5;
+        float mote = (1.0-smoothstep(.025,.12,length(moteLocal)))*step(.986,hash(moteCell));
+        water += vec3(.35,.44,.30)*mote*sun;
+
+        float vignette = 1.0-.15*dot((uv-.5)*vec2(1.2,1.0),(uv-.5)*vec2(1.2,1.0));
+        water *= vignette;
+        water = vec3(1.0)-exp(-water*1.34);
+        water = pow(water,vec3(.92));
+        water += (hash(gl_FragCoord.xy+fract(u_time)*19.0)-.5)/255.0;
+        gl_FragColor = vec4(water,1.0);
+      }
+    `;
+
+    function setupWebGL() {
+      function shader(type, source) {
+        const result = gl.createShader(type);
+        gl.shaderSource(result, source);
+        gl.compileShader(result);
+        if (!gl.getShaderParameter(result, gl.COMPILE_STATUS)) {
+          const message = gl.getShaderInfoLog(result);
+          gl.deleteShader(result);
+          throw new Error(message);
+        }
+        return result;
+      }
+      const vertex = shader(gl.VERTEX_SHADER, vertexSource);
+      const fragment = shader(gl.FRAGMENT_SHADER, fragmentSource);
+      const program = gl.createProgram();
+      gl.attachShader(program, vertex); gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);
+      gl.deleteShader(vertex); gl.deleteShader(fragment);
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+      const attribute = gl.getAttribLocation(program,'a_position');
+      gl.enableVertexAttribArray(attribute);
+      gl.vertexAttribPointer(attribute,2,gl.FLOAT,false,0,0);
+      const uniforms = {};
+      ['resolution','time','motion','pointer','ripples'].forEach(name => {
+        uniforms[name] = gl.getUniformLocation(program,'u_'+name+(name === 'ripples' ? '[0]' : ''));
+      });
+      gl.uniform1f(uniforms.motion, reducedMotion ? .16 : 1);
+      resizeRenderer = () => gl.viewport(0,0,canvas.width,canvas.height);
+      render = now => {
+        gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);
+        gl.uniform1f(uniforms.time,now);
+        gl.uniform3f(uniforms.pointer,pointer.sx,pointer.sy,pointer.pressure);
+        gl.uniform4fv(uniforms.ripples,ripples);
+        gl.drawArrays(gl.TRIANGLES,0,6);
+      };
+      canvas.dataset.renderer = 'webgl';
+    }
+
+    // A lightweight procedural fallback keeps touch interaction available without WebGL.
+    function setupFallback() {
+      const replacement = document.createElement('canvas');
+      replacement.width = canvas.width; replacement.height = canvas.height;
+      const ctx = replacement.getContext('2d');
+      canvas.style.background = '#1c6565';
+      canvas.insertAdjacentElement('afterend',replacement);
+      replacement.style.cssText = 'position:fixed;inset:0;pointer-events:none;width:100%;height:100%';
+      replacement.setAttribute('aria-hidden','true');
+      resizeRenderer = () => { replacement.width=canvas.width; replacement.height=canvas.height; };
+      render = now => {
+        const w = replacement.width, h = replacement.height;
+        const gradient = ctx.createLinearGradient(0,0,w,h);
+        gradient.addColorStop(0,'#174d50'); gradient.addColorStop(.54,'#287b72'); gradient.addColorStop(1,'#81aa85');
+        ctx.fillStyle=gradient; ctx.fillRect(0,0,w,h);
+        ctx.lineWidth=w/1200;
+        for(let j=0;j<22;j++) {
+          ctx.beginPath();
+          for(let i=0;i<=70;i++) {
+            const x=i*w/70;
+            const y=j*h/20+Math.sin(i*.31+j*.7+now*.22)*h*.017+Math.sin(i*.66-j*.4-now*.18)*h*.008;
+            if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+          }
+          ctx.strokeStyle='rgba(184,224,170,.15)'; ctx.stroke();
+        }
+        for(let i=0;i<MAX_RIPPLES;i++) {
+          const age=now-ripples[i*4+2], strength=ripples[i*4+3];
+          if(!strength || age<0 || age>6) continue;
+          const x=w/2+ripples[i*4]*h, y=h/2-ripples[i*4+1]*h;
+          for(let ring=0;ring<3;ring++) {
+            const radius=(age*.31-ring*.035)*h;
+            if(radius<=0) continue;
+            ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2);
+            ctx.lineWidth=1.2; ctx.strokeStyle=`rgba(210,241,207,${Math.exp(-age*1.2)*strength*.3})`; ctx.stroke();
+            ctx.beginPath(); ctx.arc(x,y,radius+2,0,Math.PI*2);
+            ctx.strokeStyle=`rgba(5,46,47,${Math.exp(-age*1.2)*strength*.23})`; ctx.stroke();
+          }
+        }
+      };
+      canvas.dataset.renderer='2d';
+    }
+
+    try { if (gl) setupWebGL(); else setupFallback(); }
+    catch (error) { console.error('Water renderer:',error); setupFallback(); }
+
+    function resize() {
+      width=innerWidth; height=innerHeight;
+      const ratio=Math.min(devicePixelRatio || 1,1.5);
+      canvas.width=Math.round(width*ratio); canvas.height=Math.round(height*ratio);
+      resizeRenderer();
+    }
+    addEventListener('resize',resize,{ passive:true });
+    resize();
+
+    function position(event) {
+      const bounds=canvas.getBoundingClientRect();
+      return { x:(event.clientX-bounds.left-bounds.width*.5)/bounds.height,
+               y:(bounds.height*.5-event.clientY+bounds.top)/bounds.height };
+    }
+    function moveCursor(event) {
+      cursor.style.transform=`translate3d(${event.clientX}px,${event.clientY}px,0)`;
+      cursor.classList.add('visible');
+    }
+    canvas.addEventListener('pointerdown',event => {
+      if(pointer.id !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      event.preventDefault();
+      const p=position(event);
+      Object.assign(pointer,{ x:p.x,y:p.y,sx:p.x,sy:p.y,down:true,id:event.pointerId,stamp:time() });
+      canvas.setPointerCapture(event.pointerId);
+      ripple(p.x,p.y,1.0);
+      moveCursor(event); cursor.classList.add('pressed');
+    });
+    canvas.addEventListener('pointermove',event => {
+      moveCursor(event);
+      if(!pointer.down || event.pointerId !== pointer.id) return;
+      const p=position(event), dx=p.x-pointer.x, dy=p.y-pointer.y;
+      const distance=Math.hypot(dx,dy), now=time();
+      if(distance>.012) {
+        const steps=Math.min(5,Math.ceil(distance/.025));
+        for(let i=1;i<=steps;i++) ripple(pointer.x+dx*i/steps,pointer.y+dy*i/steps,.31+Math.min(distance*2,.28),now);
+        pointer.stamp=now;
+      }
+      pointer.x=p.x; pointer.y=p.y;
+    });
+    function release(event) {
+      if(!pointer.down || (event && event.pointerId !== undefined && event.pointerId !== pointer.id)) return;
+      ripple(pointer.x,pointer.y,.48);
+      pointer.down=false;
+      if(canvas.hasPointerCapture(pointer.id)) canvas.releasePointerCapture(pointer.id);
+      pointer.id=null; cursor.classList.remove('pressed');
+      if(event && event.pointerType !== 'mouse') cursor.classList.remove('visible');
+    }
+    canvas.addEventListener('pointerup',release);
+    canvas.addEventListener('pointercancel',release);
+    canvas.addEventListener('lostpointercapture',release);
+    canvas.addEventListener('pointerleave',() => { if(!pointer.down) cursor.classList.remove('visible'); });
+    addEventListener('blur',() => { release(); cursor.classList.remove('visible'); });
+    canvas.addEventListener('contextmenu',event => event.preventDefault());
+
+    ripple(.17,-.035,.58,-.60);
+    ripple(-.43,.22,.25,-1.30);
+
+    function frame(timestamp) {
+      const now=time(), dt=Math.min((timestamp-lastFrame)/1000,.05);
+      lastFrame=timestamp;
+      pointer.pressure+=(Number(pointer.down)-pointer.pressure)*(1-Math.exp(-dt*11));
+      pointer.sx+=(pointer.x-pointer.sx)*(1-Math.exp(-dt*22));
+      pointer.sy+=(pointer.y-pointer.sy)*(1-Math.exp(-dt*22));
+      if(pointer.down && now-pointer.stamp>.48) {
+        ripple(pointer.x,pointer.y,.22); pointer.stamp=now;
+      }
+      render(now);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

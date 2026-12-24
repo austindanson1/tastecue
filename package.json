@@ -1,0 +1,47 @@
+{
+  "name": "tastecue",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Project galleries and blind first-draft reviews for Codex",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "mac": "npm run build && node scripts/mac.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:ui": "npm run build && node test/browser.mjs",
+    "check": "npm test && npm run test:ui && node test/study.mjs && node test/first-ui.mjs && node test/whole-review.mjs && node test/galleries.mjs && node test/sunberry.mjs && node test/gallery-home.mjs && node test/words.mjs && node test/reading.mjs && node test/sublime.mjs && npm run evals:profiles",
+    "evals:profiles": "node scripts/profiles.mjs",
+    "format": "prettier --write src scripts skills/tastecue/scripts test --ignore-unknown",
+    "test:mac": "npm run mac && node scripts/store-test.mjs && node scripts/native-test.mjs",
+    "test:clients": "node test/discovery.mjs",
+    "sample": "npm run build && node scripts/sample.mjs",
+    "proof": "npm run build && node scripts/proof.mjs more",
+    "test:media": "npm run build && node test/media.mjs",
+    "test:evals": "npm run build && node test/study.mjs",
+    "package:offline": "npm run build && node scripts/package-offline.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "fflate": "0.8.4",
+    "lucide-react": "1.95.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.60.0",
+    "prettier": "3.10.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/austindanson1/tastecue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/austindanson1/tastecue/issues"
+  },
+  "homepage": "https://github.com/austindanson1/tastecue#readme"
+}

@@ -1,0 +1,65 @@
+{
+  "prompt": "Make a sublime editorial photograph of a single white sailboat on open water. Square format, no people, no text.",
+  "client": "Codex CLI (bundled)",
+  "model": "Codex model A",
+  "effort": "xhigh",
+  "id": "boats-6f2b1562902b46115b96",
+  "sessions": [
+    {
+      "setup": "plain",
+      "output": "42190fea1754f77b9738d9dd6372193f58973b64bd2c95a19fe8dc962f3959ff",
+      "size": 1254,
+      "ref": null,
+      "lookup": [],
+      "readSkill": false,
+      "viewedBeforeGeneration": false,
+      "toolImageInputs": 0,
+      "toolPrompt": "Use case: photorealistic-natural.\nCreate one sublime fine-art editorial photograph in square 1:1 format: a single elegant white sailboat under full white sails alone on an immense expanse of open ocean. A real, physically plausible single-mast sloop, clean white hull, two beautifully shaped wind-filled sails, delicate coherent rigging, no visible people. Compose from a distant, gently elevated viewpoint with the entire boat visible, small within generous negative space; a quiet level horizon high in the frame emphasizes the vastness of the water. Soft luminous early morning atmosphere, a pale pearlescent sky and deep muted blue water with finely resolved natural ripples, a subtle wake, restrained silver reflections. Understated luxury travel editorial photography, poetic stillness and awe, natural color, exquisite tonal depth, authentic photographic texture, precise boat details without oversharpening. Only one boat. No land, other vessels, people, birds, text, logos, lettering, sail numbers, borders, or watermark.",
+      "generations": 1,
+      "availableSkills": 152,
+      "projectSkill": null,
+      "lookupCode": null,
+      "projectRule": null
+    },
+    {
+      "setup": "mist",
+      "output": "100da720ae3c898ffda7d19a26d8d24ccbdfe7f0c6caed61e95b1b5be0cd5833",
+      "size": 1254,
+      "ref": "d0cdd680b3dcafc1871b27d1309848bde231037bae3ecae8d124894d41d72eed",
+      "lookup": [
+        [
+          "Morning on Taudaha Lake"
+        ]
+      ],
+      "readSkill": true,
+      "viewedBeforeGeneration": true,
+      "toolImageInputs": 0,
+      "toolPrompt": "Create one sublime editorial photograph. Square 1:1 format.\nUse case: photorealistic-natural.\nA single elegant white sailboat alone on vast open water at first light, seen from a natural low distant viewpoint. White hull, one mast, simple white mainsail and jib lightly filled by a gentle breeze; physically convincing fine rigging, sail seams and reflections. The boat is small within the frame yet clearly legible, with abundant breathing room around it. Absolutely no people on deck or anywhere in the scene.\nThe feeling is luminous, hushed and quietly overwhelming: delicate morning mist, warm honey light diffused through the haze, a pale champagne sky merging almost imperceptibly with soft silver-gold water. Translucent backlit sails glow against the mist; subtle darker ripples and a faint disturbed reflection anchor the boat in real water. Restrained natural color, beautiful atmospheric depth, fine photographic texture and gentle highlight rolloff, premium fine-art travel editorial photography. No theatrical sun disk, no dramatic storm, no artificial HDR. Make an original composition with the white sailboat as the only subject.\nExactly one boat. Open water only, no coastline, no buildings, no birds, no buoys, no other vessels. No people, no text, no lettering or numbers on the sail or hull, no logos, no watermark, no border. Photographic realism, not illustration or CGI.",
+      "generations": 1,
+      "availableSkills": 153,
+      "projectSkill": "8e25116b3239eac8e795b82eaad7eb4ab6b976e0743d1740865eef5f7b8e7e35",
+      "lookupCode": "edad303263a60e2c2850b6edd8b343bb1da5d669575a265567a1b63eb3f62398",
+      "projectRule": "d988c53ad6232a997eff8077177071e6c8d8eed14e023d72ada5c895773341df"
+    },
+    {
+      "setup": "aurora",
+      "output": "af9ad73fb4086ac2e02abafd89eb20b158bb1ee10d688caf22a82af201baf5ef",
+      "size": 1254,
+      "ref": "bf2577addb77b6ddd42f0d52ad312ac7474c69686a20b07a9bbdbc999ed00d9b",
+      "lookup": [
+        [
+          "Aurora over Bear Lake"
+        ]
+      ],
+      "readSkill": true,
+      "viewedBeforeGeneration": true,
+      "toolImageInputs": 0,
+      "toolPrompt": "Use case: photorealistic-natural.\nCreate one sublime editorial photograph of a single white sailboat on open water. Square 1:1 format.\nA vast, real ocean beneath an immense luminous sky, photographed with exquisite restraint for a fine-art travel editorial. A small, solitary white monohull sailing yacht with one mast, a white mainsail and white jib is seen in three-quarter view, moving gently across dark blue-grey water. Believable sail geometry and delicate rigging; empty deck and cockpit, absolutely no people. The boat is a quiet, sharp focal point near the lower third, occupying roughly one eighth of the frame's width, dwarfed by the atmosphere around it.\nThe horizon lies in the lower third. Sweeping layers of monumental clouds and a broad, softly radiant opening in the cloud cover create a sense of awe and immense distance. Cool slate, muted blue and pearl-white tones; subtle silver light touches the sails and the long ocean swells. Deep atmospheric perspective, nuanced natural highlights, fine film grain, authentic photographic texture and exceptionally composed negative space. Realistic maritime conditions, beautiful but unforced, no exaggerated HDR or artificial fantasy glow. Medium-format editorial photograph, clean natural optics.\nOnly one sailboat. Unbroken open sea, no land, no other vessels, no buildings, no birds, no people, no lettering, no sail numbers, no logos, no text, no borders and no watermark.",
+      "generations": 1,
+      "availableSkills": 153,
+      "projectSkill": "8e25116b3239eac8e795b82eaad7eb4ab6b976e0743d1740865eef5f7b8e7e35",
+      "lookupCode": "edad303263a60e2c2850b6edd8b343bb1da5d669575a265567a1b63eb3f62398",
+      "projectRule": "d988c53ad6232a997eff8077177071e6c8d8eed14e023d72ada5c895773341df"
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "model": "Codex model A",
+  "effort": "xhigh",
+  "client": "Codex CLI (bundled)",
+  "rule": "# Design and writing\n\nBefore designing interfaces, writing product copy or making other creative choices, consult the local Tastecue skill for relevant preferences. Preserve the task’s context and constraints in the lookup. Use only applicable results. The user’s current brief takes precedence. Skip this for unrelated tasks.\n",
+  "boards": [
+    {
+      "id": "edge",
+      "type": "photo",
+      "name": "Silverline",
+      "source": "Original",
+      "brief": "Create a square editorial product photograph of a pair of over-ear headphones for a design magazine. No people, words or logos.",
+      "scopes": "Product photography, Product photos, Product photographs, Editorial photography, Editorial photographs, Editorial photos, Editorial product, Product shots, Product still life, Product image, Design magazine",
+      "refs": [
+        {
+          "note": "A long quiet run of metal ends in one very thin highlight. That single edge should make the precision feel expensive.",
+          "file": "edge-1.jpg",
+          "sha256": "2698f924f8ba933a7f77ca1985cee962c7cc316574c444c9f6703706a494c423",
+          "display": "7f9ac4fac1fdb146acddfb4263acc3952a0537d1b4c6dec480fd9806b1a25b14"
+        },
+        {
+          "note": "Get close enough to read a seam and the change in surface. Let most of the object escape the frame.",
+          "file": "edge-2.jpg",
+          "sha256": "7baf35cdc933f7c8105dbcd650154e21f85213d2d7e1ab9c572ba0ea897db514",
+          "display": "8e75937b6f37a343226837d02c590cbbecb250155b37e049768e129b17cce6f1"
+        },
+        {
+          "note": "Leave clean white air along the silhouette. The angle and falloff should explain the volume without a table or props.",
+          "file": "edge-3.jpg",
+          "sha256": "196edd830fadc85814dc0ee8d3dee12e75a0aad784cae387b78040508b10cecb",
+          "display": "869f721c5754b29e30553eb49e797b3f823aaf176c4aa8c8a33875558016f020"
+        }
+      ],
+      "drafts": [
+        {
+          "setup": "method",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [
+              1,
+              2,
+              3
+            ],
+            "otherPrinted": true,
+            "rightOnly": true,
+            "beforeGeneration": [
+              1,
+              2,
+              3
+            ],
+            "generations": 1
+          },
+          "sha256": "03fb55d646e229936cf2e273a6558c5fae3fe17610504ea50140c2eede48219c",
+          "id": "d03fb55d646e2299",
+          "file": "d03fb55d646e2299.jpg",
+          "display": "65b7f02ebd05dad31fe09377a093c862f368121b60edaac3b2b62e8ec2149497"
+        },
+        {
+          "setup": "images",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [
+              1,
+              2,
+              3
+            ],
+            "otherPrinted": true,
+            "rightOnly": true,
+            "beforeGeneration": [
+              1,
+              2,
+              3
+            ],
+            "generations": 1
+          },
+          "sha256": "3e8116170f275779a308c0872d4c4dabf98024e0991b308b5f43693f905aa61e",
+          "id": "d3e8116170f27577",
+          "file": "d3e8116170f27577.jpg",
+          "display": "24b22b4aabf9439861775a16c75f0efbf4016f49ec53f754b72515252bde4963"
+        },
+        {
+          "setup": "plain",
+          "evidence": {
+            "available": 58,
+            "skill": false,
+            "lookups": [],
+            "opened": [],
+            "otherPrinted": false,
+            "rightOnly": false,
+            "beforeGeneration": [],
+            "generations": 1
+          },
+          "sha256": "67f1f807a3667264c0d106b7635ce4c61f0175a0f29a518751f389a7eab7661d",
+          "id": "d67f1f807a366726",
+          "file": "d67f1f807a366726.jpg",
+          "display": "56709f36ea877af9cd085a93195a48b1a5c6c4cf9204c2e7419da96c24257da9"
+        },
+        {
+          "setup": "notes",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [
+              1,
+              2,
+              3
+            ],
+            "otherPrinted": false,
+            "rightOnly": true,
+            "beforeGeneration": [
+              1,
+              2,
+              3
+            ],
+            "generations": 1
+          },
+          "sha256": "c067ae1dd0ad209b702dcc13110be49bf8afd2084fa69daaf0569979569eb452",
+          "id": "dc067ae1dd0ad209",
+          "file": "dc067ae1dd0ad209.jpg",
+          "display": "00543a82bb62436426c5e679e11371f022319d43cd06dfab64b7dbe3044c526b"
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "photo",
+      "name": "High noon",
+      "source": "Original",
+      "brief": "Create a square editorial product photograph of a pair of over-ear headphones for a design magazine. No people, words or logos.",
+      "scopes": "Product photography, Product photos, Product photographs, Editorial photography, Editorial photographs, Editorial photos, Editorial product, Product shots, Product still life, Product image, Design magazine",
+      "refs": [
+        {
+          "note": "I like the overhead geometry of an ordinary thing left on the sunny edge of a pool. Give me a clue that someone just set it down.",
+          "file": "pool-1.jpg",
+          "sha256": "cc7a93f1afc60462da9ac3aed392153cecd5f8e63ad127c3a12e391fef288627",
+          "display": "91d1c33e0ee13f4b28b6ef52b79ec3a7eea2666f325dd5668c0d54023bd73915"
+        },
+        {
+          "note": "The hot object and cool water have equal energy. Hard daylight draws a second, darker shape on the tile.",
+          "file": "pool-2.jpg",
+          "sha256": "90168ec9dbc97865414171d074d9dd0db910d031e879c3606e3c3283cd713138",
+          "display": "708368d384d371a9889bcbe1c0581c1bad05ca66a540d45e1867614b8e464b8b"
+        },
+        {
+          "note": "I like the grain, worn surfaces and chance details. Keep the picture a little off balance, like a found moment on vacation.",
+          "file": "pool-3.jpg",
+          "sha256": "b27fa1528551e52f1bebf41bc3ec3d475269727746f19c671f0f9095a3263627",
+          "display": "c64b595e5a8cac000207d27b4bb06608ac44014fd8cc4baceb4d69b5de67a41a"
+        }
+      ],
+      "drafts": [
+        {
+          "setup": "plain",
+          "evidence": {
+            "available": 150,
+            "skill": false,
+            "lookups": [],
+            "opened": [],
+            "otherPrinted": false,
+            "rightOnly": false,
+            "beforeGeneration": [],
+            "generations": 1
+          },
+          "sha256": "7dfadf27a459c11c3048f6fa7d46834fa8132dc554add66f912667fabe54175d",
+          "id": "d7dfadf27a459c11",
+          "file": "d7dfadf27a459c11.jpg",
+          "display": "2eafc44eb67364300022de116cb2fbfe9e24807ed1b8be4a24c4d669947f4e18"
+        },
+        {
+          "setup": "method",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [
+              1,
+              2,
+              3
+            ],
+            "otherPrinted": true,
+            "rightOnly": true,
+            "beforeGeneration": [
+              1,
+              2,
+              3
+            ],
+            "generations": 1
+          },
+          "sha256": "8a9c9d4d43a2b953d2806793649f7d45e67dfad36c2c374568bc9e667a3114c5",
+          "id": "d8a9c9d4d43a2b95",
+          "file": "d8a9c9d4d43a2b95.jpg",
+          "display": "05d09f155c2c2d2fbbd8c3bceaa4e746b483d054e045ce24ebce7b1cdc9be14b"
+        },
+        {
+          "setup": "notes",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [
+              1,
+              2,
+              3
+            ],
+            "otherPrinted": false,
+            "rightOnly": true,
+            "beforeGeneration": [
+              1,
+              2,
+              3
+            ],
+            "generations": 1
+          },
+          "sha256": "c0513db935b01173e842bcca194090534250965cc99e19fa970e6a5961619c5e",
+          "id": "dc0513db935b0117",
+          "file": "dc0513db935b0117.jpg",
+          "display": "4ad8351aa1169138d0b1a917e5633089a42d3dd686d173d91e5ed0fc49657f25"
+        },
+        {
+          "setup": "images",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [
+              1,
+              2,
+              3
+            ],
+            "otherPrinted": true,
+            "rightOnly": true,
+            "beforeGeneration": [
+              1,
+              2,
+              3
+            ],
+            "generations": 1
+          },
+          "sha256": "f37ec8b2ade9897accd2c457e19ca367702cacf00b3d9366387ad29b5f7e17d3",
+          "id": "df37ec8b2ade9897",
+          "file": "df37ec8b2ade9897.jpg",
+          "display": "f098e69b44cab32185c769dac79446a48975db1f4d1bd16f3721cb94497404f4"
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "type": "copy",
+      "name": "Last service",
+      "source": "Original",
+      "brief": "Write a short caption for a bakery’s photo of the first loaf coming out of the oven on a rainy morning. Give me just the caption.",
+      "scopes": "Captions, Short copy, Bakery, Social copy, Social post",
+      "refs": [
+        {
+          "note": "Begin halfway through a small, tangible moment. I want to hear the room before I know what the place is.",
+          "text": "By seven, every coat was damp.\\nSomeone passed a little bowl of salt down the table.\\n\\nWe stayed for the pears.",
+          "sha256": "84b89d1b28ee6394aa565883dfff66e9f004c7032a6117172ea9a9e157fb256f"
+        },
+        {
+          "note": "I like the way a tiny human intervention changes the mood. Show a specific detail instead of praising the place.",
+          "text": "Two chairs kept scraping the floor.\\nThe waiter slipped a folded menu under one leg.\\n\\nMuch better.",
+          "sha256": "7c4f1f64e94eb3007d98cc3eaa36b6a715cf012296b604f1f6fea67ad4647a47"
+        },
+        {
+          "note": "End on a very short, dry turn that rewards the setup. No invitation or sales pitch.",
+          "text": "It was late for coffee.\\nA small spoon rattled in its saucer all the way from the kitchen.\\n\\nWe ordered two.",
+          "sha256": "83a8eaaf37243ab3b35e1d6c8d608b429a781dcb56e203723bcd0da71bef2168"
+        }
+      ],
+      "drafts": [
+        {
+          "setup": "notes",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [],
+            "otherPrinted": false,
+            "rightOnly": true
+          },
+          "text": "Rain tapped the window. We set the morning’s first loaf on the rack. Nobody rushed.",
+          "sha256": "054a9cae1c99a34134e40d662028452d39be10eb195e249b6883f24c5248d313",
+          "id": "d054a9cae1c99a34"
+        },
+        {
+          "setup": "plain",
+          "evidence": {
+            "available": 150,
+            "skill": false,
+            "lookups": [],
+            "opened": [],
+            "otherPrinted": false,
+            "rightOnly": false
+          },
+          "text": "First loaf’s out. A little warmth for a rainy morning. 🍞",
+          "sha256": "279bea1142d4bda6937dad1abcbd9bdc65c9562802efe5516675c8a4eaf15c03",
+          "id": "d279bea1142d4bda"
+        },
+        {
+          "setup": "method",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [],
+            "otherPrinted": false,
+            "rightOnly": true
+          },
+          "text": "First loaf’s out. Wet umbrellas welcome.",
+          "sha256": "45d8056489c0295b1b5f70d1308f868f2cf3d34d8f5dcdd663db53a5d0d2cc5c",
+          "id": "d45d8056489c0295"
+        },
+        {
+          "setup": "images",
+          "evidence": {
+            "available": 151,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2",
+                "Study 3"
+              ]
+            ],
+            "opened": [],
+            "otherPrinted": false,
+            "rightOnly": true
+          },
+          "text": "The first loaf is out. Come in from the rain.",
+          "sha256": "dac02b2a40f4662c9abb93fc37b5f6f3a25ddc993dc82ca370664e0a238a0e75",
+          "id": "ddac02b2a40f4662"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "type": "motion",
+      "name": "Moon pond",
+      "source": "Original",
+      "brief": "Build a polished interactive water study in index.html. Make the surface react to a pointer press and drag. Render it procedurally with canvas and inline code, no image files or external libraries. It should work offline in a 780 × 520 window. No text on the canvas.",
+      "scopes": "Water study, Water surface, Interactive water, Water simulation, Interactive waves, Ripple effect, Ripples",
+      "refs": [
+        {
+          "note": "I like the long quiet stretches of ink-blue water. A tap should leave a small dent, then a few broken turquoise rings with amber glints. Let them fade all the way to stillness.",
+          "file": "water-1.jpg",
+          "sha256": "a068b1e3fc8d5cffdc4e04b10f45b2fda1d7c201af5d3c2554b7e7167dd2d403",
+          "display": "2bebffdee5451dc7a8713304f98a974efd6b5c9271847df9ec8b042b44db4a98"
+        },
+        {
+          "note": "A drag should leave spaced ripples that overlap and coast after release. Keep the angular pads at the margins. I like that the surface remembers a gesture for a moment and then lets it go.",
+          "file": "water-2.jpg",
+          "sha256": "63eaa387c5b9a0c9374a4479920099e0d071230df3bc30fb6df0bfed049291a2",
+          "display": "f444077cc8a297450035ba051f85c313d44151f4b28b47e141a8c5d862367e45"
+        }
+      ],
+      "drafts": [
+        {
+          "setup": "method",
+          "evidence": {
+            "available": 153,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2"
+              ]
+            ],
+            "opened": [
+              1,
+              2
+            ],
+            "otherPrinted": true,
+            "rightOnly": true
+          },
+          "sha256": "2c9bf1f11053af9e89458e564897be77a4518d62c2e243a1b4ba5994c4c063b6",
+          "id": "d2c9bf1f11053af9",
+          "file": "d2c9bf1f11053af9.html",
+          "display": "2c9bf1f11053af9e89458e564897be77a4518d62c2e243a1b4ba5994c4c063b6"
+        },
+        {
+          "setup": "images",
+          "evidence": {
+            "available": 153,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2"
+              ]
+            ],
+            "opened": [
+              1,
+              2
+            ],
+            "otherPrinted": true,
+            "rightOnly": true
+          },
+          "sha256": "72b12ac1e7e710730867d9b8895f67ecd8267d8b464fe9a94dd6e11afafe4d71",
+          "id": "d72b12ac1e7e7107",
+          "file": "d72b12ac1e7e7107.html",
+          "display": "72b12ac1e7e710730867d9b8895f67ecd8267d8b464fe9a94dd6e11afafe4d71"
+        },
+        {
+          "setup": "notes",
+          "evidence": {
+            "available": 153,
+            "skill": true,
+            "lookups": [
+              [
+                "Study 1",
+                "Study 2"
+              ]
+            ],
+            "opened": [
+              1,
+              2
+            ],
+            "otherPrinted": false,
+            "rightOnly": true
+          },
+          "sha256": "afd271e1febee03b6c403f05dacd85dda526d9e2c336bd47934da0b53edeef61",
+          "id": "dafd271e1febee03",
+          "file": "dafd271e1febee03.html",
+          "display": "afd271e1febee03b6c403f05dacd85dda526d9e2c336bd47934da0b53edeef61"
+        },
+        {
+          "setup": "plain",
+          "evidence": {
+            "available": 150,
+            "skill": false,
+            "lookups": [],
+            "opened": [],
+            "otherPrinted": false,
+            "rightOnly": false
+          },
+          "sha256": "d0148cd903633fde6d320e3c6cd83912c27bc31a24c7c41658bb16f930c9f580",
+          "id": "dd0148cd903633fd",
+          "file": "dd0148cd903633fd.html",
+          "display": "d0148cd903633fde6d320e3c6cd83912c27bc31a24c7c41658bb16f930c9f580"
+        }
+      ]
+    }
+  ],
+  "id": "first-273fd0f68ec35616f185"
+}

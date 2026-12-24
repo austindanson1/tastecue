@@ -1,0 +1,84 @@
+{
+  "name": "Sunberry Isle",
+  "prompt": "Draw a rock with steps carved into it for my game. Plain background.",
+  "galleries": [
+    {
+      "id": "73b3417f-ac57-4bba-b5f8-e8483e790ec4",
+      "name": "Rocks",
+      "scopes": "rocks, boulders, cliffs",
+      "items": [
+        {
+          "title": "Sloping slab",
+          "asset": "sloping-slab.webp",
+          "sha256": "d56661257aa8f6014baa4f0d6a8e7918d9b5f1d962fffc345551ae32daaec48b"
+        },
+        {
+          "title": "Twin spires",
+          "asset": "twin-spires.webp",
+          "sha256": "d8047fa1694a92cf19f8db600ed114e420355a4e93b7635250047183bf698a38"
+        },
+        {
+          "title": "Sea arch",
+          "asset": "sea-arch.webp",
+          "sha256": "1e43c1724cac9ecf6b9874dc6d2925bb46b42963c05104310d493f4246f0a196"
+        }
+      ]
+    },
+    {
+      "id": "5e8dcbc0-32e7-496c-a478-33ba82431ecf",
+      "name": "Trees",
+      "scopes": "trees, orchard, grove",
+      "items": [
+        {
+          "title": "Windward",
+          "asset": "windward.webp",
+          "sha256": "8a3754166b77d4d5813bff6c4db5f074ea7b8ce124182efd4fe2035b19cff98a"
+        },
+        {
+          "title": "Orchard",
+          "asset": "orchard.webp",
+          "sha256": "4b46ad380b24d7b960e2937283e1f8d58cfe67891d182b839ad6d21b9284da30"
+        }
+      ]
+    },
+    {
+      "id": "c1053144-2e59-48e6-bdcf-0da429b278bd",
+      "name": "Houses",
+      "scopes": "houses, cottages, lighthouse",
+      "items": [
+        {
+          "title": "Cliff cottage",
+          "asset": "cliff-cottage.webp",
+          "sha256": "3e6506b739b99fd73d30231651ddb1fd94b258e32fdd018534b585b3ec1ad003"
+        },
+        {
+          "title": "Lighthouse",
+          "asset": "lighthouse.webp",
+          "sha256": "0797c8b9bfd17189886b552e47527d47b3d3bd927c9470084dedd532d81cc48f"
+        }
+      ]
+    },
+    {
+      "id": "f6461407-38cb-45b1-b5ea-66e491d3556b",
+      "name": "Water",
+      "scopes": "water, ocean, waves",
+      "items": [
+        {
+          "title": "Whitecaps",
+          "asset": "whitecaps.webp",
+          "sha256": "a2df8f2b59f1a8dd835f5b59bca38bfcd48efc9abbdb887a2a7c6bad22a3ac0d"
+        },
+        {
+          "title": "Tide pool",
+          "asset": "tide-pool.webp",
+          "sha256": "2c5142e48ad66aec110e6001c038d6050480bf264b6d039deaa8394a975eb3f1"
+        }
+      ]
+    }
+  ],
+  "artwork": {
+    "island.png": "0797abf9db5a775f90bf7aaefb2f37f9ae72c93db952272897510c1f0318bab0",
+    "without.png": "0226a01da575bdcb584cb3aea10a8fa9fcd7726e77188748abb17d58f100a74f",
+    "with.png": "24e0af47208b617b15929d695f92ed40d393406406be4c247d5657c0a8317f4b"
+  }
+}

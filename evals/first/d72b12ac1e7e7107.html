@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#062d34">
+<title>Water study</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #062d34; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+  canvas:active { cursor: grabbing; }
+  canvas:focus { outline: none; }
+  canvas:focus-visible { outline: 1px solid #9daf8c; outline-offset: -5px; }
+</style>
+</head>
+<body>
+<canvas id="pond" tabindex="0" role="img" aria-label="An interactive teal pond with floating lily pads. Press and drag to stir the water, or press Space to make a ripple."></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('pond');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const W = 780, H = 520, TAU = Math.PI * 2;
+  const NX = 197, NY = 133, DX = W / (NX - 1), DY = H / (NY - 1);
+  const SIZE = NX * NY;
+  let surface = new Float32Array(SIZE);
+  let previous = new Float32Array(SIZE);
+  let next = new Float32Array(SIZE);
+  const damping = new Float32Array(SIZE);
+  let scale = 1, offsetX = 0, offsetY = 0, pixelRatio = 1;
+  let elapsed = 0, lastFrame = 0, accumulator = 0, lastPaint = -1;
+  let nextDrop = 7.8;
+  const pointer = { down: false, id: null, x: 0, y: 0, lastPulse: 0 };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // A fixed seed makes the hand-cut facets consistent on every visit.
+  let seed = 928417;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const smooth = (a, b, v) => {
+    const t = clamp((v - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  function buffer(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+  function polygon(g, points) {
+    g.beginPath();
+    g.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) g.lineTo(points[i][0], points[i][1]);
+    g.closePath();
+  }
+
+  const bed = buffer(W * 2, H * 2);
+  const bg = bed.getContext('2d');
+  bg.scale(2, 2);
+  const depth = bg.createRadialGradient(368, 233, 20, 390, 260, 500);
+  depth.addColorStop(0, '#0a3740');
+  depth.addColorStop(0.55, '#062f38');
+  depth.addColorStop(1, '#03232d');
+  bg.fillStyle = depth;
+  bg.fillRect(0, 0, W, H);
+
+  const vertices = [];
+  for (let y = 0; y <= 7; y++) {
+    const row = [];
+    for (let x = 0; x <= 9; x++) {
+      row.push([
+        x * W / 9 + (x > 0 && x < 9 ? (random() - 0.5) * 94 : 0),
+        y * H / 7 + (y > 0 && y < 7 ? (random() - 0.5) * 76 : 0)
+      ]);
+    }
+    vertices.push(row);
+  }
+  for (let y = 0; y < 7; y++) {
+    for (let x = 0; x < 9; x++) {
+      const a = vertices[y][x], b = vertices[y][x + 1];
+      const c = vertices[y + 1][x + 1], d = vertices[y + 1][x];
+      const triangles = random() > 0.5 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
+      for (const triangle of triangles) {
+        const cx = (triangle[0][0] + triangle[1][0] + triangle[2][0]) / 3;
+        const cy = (triangle[0][1] + triangle[1][1] + triangle[2][1]) / 3;
+        const edge = smooth(0.10, 0.77, Math.hypot((cx - 390) / 470, (cy - 260) / 340));
+        const light = 12 + random() * 10;
+        polygon(bg, triangle);
+        bg.fillStyle = `hsla(${187 + random() * 18}, 63%, ${light}%, ${0.055 + edge * 0.25})`;
+        bg.fill();
+      }
+    }
+  }
+  const shelves = [
+    [[-25, 155], [126, 89], [231, 5], [111, 23], [24, 67]],
+    [[-40, 299], [91, 239], [190, 213], [121, 282], [40, 310]],
+    [[-22, 417], [87, 387], [190, 447], [292, 491], [116, 461]],
+    [[532, 70], [638, 31], [740, 72], [810, 47], [741, 125], [631, 104]],
+    [[590, 345], [683, 297], [809, 290], [734, 369], [626, 389]],
+    [[503, 521], [620, 467], [701, 412], [814, 398], [744, 481], [623, 526]]
+  ];
+  for (let i = 0; i < shelves.length; i++) {
+    polygon(bg, shelves[i]);
+    bg.fillStyle = i % 2 ? 'rgba(17, 70, 79, .22)' : 'rgba(18, 64, 77, .29)';
+    bg.fill();
+  }
+
+  // Only generated pixels are used for the paper grain and subsurface light.
+  const grain = buffer(W, H);
+  const grainCtx = grain.getContext('2d');
+  const grainPixels = grainCtx.createImageData(W, H);
+  for (let i = 0; i < grainPixels.data.length; i += 4) {
+    const value = random() > 0.5 ? 220 : 8;
+    grainPixels.data[i] = value;
+    grainPixels.data[i + 1] = value;
+    grainPixels.data[i + 2] = value;
+    grainPixels.data[i + 3] = 4 + random() * 7;
+  }
+  grainCtx.putImageData(grainPixels, 0, 0);
+  const lightCanvas = buffer(NX, NY);
+  const lightCtx = lightCanvas.getContext('2d');
+  const lightPixels = lightCtx.createImageData(NX, NY);
+
+  const pads = [];
+  function makePad(x, y, radius, angle, hue) {
+    const points = [];
+    const count = 17;
+    const gap = 0.43 + random() * 0.12;
+    for (let i = 0; i <= count; i++) {
+      const a = angle + gap / 2 + (TAU - gap) * i / count;
+      const r = radius * (0.96 + random() * 0.055);
+      points.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    const center = [Math.cos(angle) * radius * 0.045, Math.sin(angle) * radius * 0.045];
+    const faces = points.slice(0, -1).map((p, i) => {
+      const a = angle + gap / 2 + (TAU - gap) * (i + 0.5) / count;
+      const l = 24 + Math.cos(a + 2.1) * 5.5 + random() * 8;
+      return { color: `hsl(${hue + random() * 8}, ${27 + random() * 12}%, ${l}%)`, split: random() };
+    });
+    pads.push({ x, y, radius, angle, points, center, faces, phase: random() * TAU });
+  }
+  makePad(-12, 23, 97, 0.23, 116);
+  makePad(165, -19, 38, 1.55, 112);
+  makePad(751, 8, 88, 2.64, 103);
+  makePad(778, 201, 36, 2.09, 116);
+  makePad(-30, 509, 101, -0.55, 111);
+  makePad(102, 420, 38, 0.92, 110);
+  makePad(763, 478, 94, 3.24, 112);
+  makePad(635, 532, 51, -1.31, 106);
+
+  const flecks = Array.from({ length: 15 }, () => ({
+    x: 153 + random() * 466, y: 84 + random() * 352,
+    size: 0.55 + random() * 1.1, phase: random() * TAU,
+    opacity: 0.22 + random() * 0.38
+  }));
+
+  for (let y = 0; y < NY; y++) {
+    for (let x = 0; x < NX; x++) {
+      const edge = Math.min(x, y, NX - x - 1, NY - y - 1);
+      damping[y * NX + x] = 0.012 + (1 - smooth(0, 11, edge)) * 0.19;
+    }
+  }
+
+  function seedRings() {
+    for (let y = 1; y < NY - 1; y++) {
+      for (let x = 1; x < NX - 1; x++) {
+        const px = x * DX - 397, py = (y * DY - 257) / 0.79;
+        const angle = Math.atan2(py, px);
+        const r = Math.hypot(px, py) + Math.sin(angle * 5 + 1.2) * 2.8 + Math.cos(angle * 3) * 2;
+        const packet = d => Math.cos(d / 5.5) * Math.exp(-d * d / 4700) * 0.58;
+        surface[y * NX + x] = packet(r - 111);
+        previous[y * NX + x] = packet(r - 109.6);
+      }
+    }
+  }
+  seedRings();
+
+  function disturb(x, y, amount, radius = 12) {
+    const gx = x / DX, gy = y / DY;
+    const rx = radius / DX, ry = radius / DY;
+    const minX = Math.max(1, Math.floor(gx - rx * 2.2));
+    const maxX = Math.min(NX - 2, Math.ceil(gx + rx * 2.2));
+    const minY = Math.max(1, Math.floor(gy - ry * 2.2));
+    const maxY = Math.min(NY - 2, Math.ceil(gy + ry * 2.2));
+    for (let j = minY; j <= maxY; j++) {
+      for (let i = minX; i <= maxX; i++) {
+        const dx = (i - gx) / rx, dy = (j - gy) / ry;
+        const f = Math.exp(-(dx * dx + dy * dy) * 2) * amount;
+        const index = j * NX + i;
+        surface[index] = clamp(surface[index] + f, -5, 5);
+        previous[index] -= f * 0.28;
+      }
+    }
+  }
+
+  // An anisotropic damped wave equation: disturbances merge into one surface.
+  function step() {
+    for (let y = 1; y < NY - 1; y++) {
+      const row = y * NX;
+      for (let x = 1; x < NX - 1; x++) {
+        const i = row + x, h = surface[i], d = damping[i];
+        const lapX = surface[i - 1] + surface[i + 1] - 2 * h;
+        const lapY = surface[i - NX] + surface[i + NX] - 2 * h;
+        next[i] = (2 - d) * h - (1 - d) * previous[i] + lapX * 0.135 + lapY * 0.082;
+      }
+    }
+    const swap = previous;
+    previous = surface; surface = next; next = swap;
+  }
+
+  function sample(x, y) {
+    const gx = clamp(Math.round(x / DX), 1, NX - 2);
+    const gy = clamp(Math.round(y / DY), 1, NY - 2);
+    return surface[gy * NX + gx];
+  }
+
+  const cases = [[], [3, 0], [0, 1], [3, 1], [1, 2], [3, 2, 0, 1], [0, 2], [3, 2],
+    [2, 3], [0, 2], [0, 3, 1, 2], [1, 2], [1, 3], [0, 1], [3, 0], []];
+  const levels = [-0.065, 0.042, 0.115, 0.235];
+
+  function drawWater() {
+    const pixels = lightPixels.data;
+    for (let y = 1; y < NY - 1; y++) {
+      for (let x = 1; x < NX - 1; x++) {
+        const i = y * NX + x;
+        const dx = surface[i + 1] - surface[i - 1];
+        const dy = surface[i + NX] - surface[i - NX];
+        const shade = (-dx * 0.48 - dy * 0.75);
+        const brightness = Math.min(1, Math.abs(shade) * 0.8);
+        const p = i * 4;
+        pixels[p] = shade > 0 ? 37 : 0;
+        pixels[p + 1] = shade > 0 ? 128 : 14;
+        pixels[p + 2] = shade > 0 ? 132 : 24;
+        pixels[p + 3] = brightness * 120;
+      }
+    }
+    lightCtx.putImageData(lightPixels, 0, 0);
+    ctx.drawImage(lightCanvas, -DX / 2, -DY / 2, W + DX, H + DY);
+
+    for (let levelIndex = 0; levelIndex < levels.length; levelIndex++) {
+      const level = levels[levelIndex];
+      const paths = [new Path2D(), new Path2D(), new Path2D()];
+      const gold = [new Path2D(), new Path2D()];
+      for (let y = 1; y < NY - 2; y++) {
+        const row = y * NX;
+        for (let x = 1; x < NX - 2; x++) {
+          const i = row + x;
+          const a = surface[i], b = surface[i + 1], c = surface[i + NX + 1], d = surface[i + NX];
+          const mask = (a > level ? 1 : 0) | (b > level ? 2 : 0) | (c > level ? 4 : 0) | (d > level ? 8 : 0);
+          if (!mask || mask === 15) continue;
+          const pairs = cases[mask];
+          const gradientX = b + c - a - d, gradientY = d + c - a - b;
+          const slope = Math.hypot(gradientX, gradientY);
+          const facing = (-gradientX * 0.62 - gradientY * 0.78) / (slope || 1);
+          const bin = facing > 0.6 ? 2 : facing > -0.35 ? 1 : 0;
+          const endpoints = [];
+          endpoints[0] = [x + (level - a) / (b - a), y];
+          endpoints[1] = [x + 1, y + (level - b) / (c - b)];
+          endpoints[2] = [x + (level - d) / (c - d), y + 1];
+          endpoints[3] = [x, y + (level - a) / (d - a)];
+          const sparkle = Math.sin(x * 0.073 + y * 0.107 + 0.7) + Math.sin(x * 0.17 - y * 0.08) * 0.33;
+          for (let j = 0; j < pairs.length; j += 2) {
+            const p = endpoints[pairs[j]], q = endpoints[pairs[j + 1]];
+            const path = paths[bin];
+            path.moveTo(p[0] * DX, p[1] * DY);
+            path.lineTo(q[0] * DX, q[1] * DY);
+            if (levelIndex > 1 && facing > 0.92 && sparkle > 0.17 && slope > 0.045) {
+              const highlight = gold[sparkle > 0.66 ? 1 : 0];
+              highlight.moveTo(p[0] * DX, p[1] * DY);
+              highlight.lineTo(q[0] * DX, q[1] * DY);
+            }
+          }
+        }
+      }
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      const opacity = [0.09, 0.095, 0.18, 0.23][levelIndex];
+      for (let bin = 0; bin < 3; bin++) {
+        ctx.strokeStyle = `rgba(${bin === 2 ? '87,181,177' : '39,114,123'},${opacity * [0.28, 0.65, 1][bin]})`;
+        ctx.lineWidth = [2.6, 3.2, 1.9, 1.15][levelIndex] * [0.6, 0.8, 1][bin];
+        ctx.stroke(paths[bin]);
+      }
+      if (levelIndex > 1) {
+        ctx.strokeStyle = 'rgba(202,158,79,.46)';
+        ctx.lineWidth = levelIndex === 2 ? 1.15 : 1.3;
+        ctx.stroke(gold[0]);
+        ctx.strokeStyle = 'rgba(244,197,111,.88)';
+        ctx.lineWidth = levelIndex === 2 ? 1.3 : 1.7;
+        ctx.stroke(gold[1]);
+      }
+    }
+  }
+
+  function drawPad(pad) {
+    const bob = Math.sin(elapsed * 0.48 + pad.phase) * 0.48 + sample(pad.x, pad.y) * 1.1;
+    const turn = Math.sin(elapsed * 0.21 + pad.phase) * 0.006 +
+      (sample(pad.x + 12, pad.y) - sample(pad.x - 12, pad.y)) * 0.009;
+    const silhouette = [pad.center, ...pad.points];
+    ctx.save();
+    ctx.translate(pad.x + Math.sin(elapsed * 0.31 + pad.phase) * 0.5, pad.y + bob);
+    ctx.rotate(turn);
+    ctx.save();
+    ctx.translate(8, 12);
+    polygon(ctx, silhouette);
+    ctx.fillStyle = 'rgba(0,18,24,.5)'; ctx.fill();
+    ctx.translate(-3, -4);
+    polygon(ctx, silhouette);
+    ctx.fillStyle = 'rgba(0,23,26,.39)'; ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.translate(0, 2.4);
+    polygon(ctx, silhouette); ctx.fillStyle = '#203f30'; ctx.fill(); ctx.restore();
+    polygon(ctx, silhouette); ctx.fillStyle = '#426242'; ctx.fill();
+    for (let i = 0; i < pad.points.length - 1; i++) {
+      const a = pad.points[i], b = pad.points[i + 1];
+      polygon(ctx, [pad.center, a, b]);
+      ctx.fillStyle = pad.faces[i].color; ctx.fill();
+      if (pad.faces[i].split > 0.4) {
+        const t = 0.5 + pad.faces[i].split * 0.18;
+        const m = [a[0] * t + b[0] * (1 - t), a[1] * t + b[1] * (1 - t)];
+        polygon(ctx, [[a[0] * 0.48, a[1] * 0.48], m, b]);
+        ctx.fillStyle = 'rgba(167,171,91,.055)'; ctx.fill();
+      }
+    }
+    ctx.beginPath();
+    ctx.moveTo(pad.points[0][0], pad.points[0][1]);
+    for (let i = 1; i < pad.points.length; i++) ctx.lineTo(pad.points[i][0], pad.points[i][1]);
+    ctx.strokeStyle = 'rgba(170,174,103,.24)'; ctx.lineWidth = 0.65; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pad.points[0][0], pad.points[0][1]);
+    ctx.lineTo(pad.center[0], pad.center[1]);
+    ctx.strokeStyle = 'rgba(182,176,97,.23)'; ctx.lineWidth = 0.7; ctx.stroke();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.setTransform(pixelRatio * scale, 0, 0, pixelRatio * scale, pixelRatio * offsetX, pixelRatio * offsetY);
+    ctx.drawImage(bed, 0, 0, W, H);
+    drawWater();
+    for (const fleck of flecks) {
+      const x = fleck.x + Math.sin(elapsed * 0.16 + fleck.phase) * 2.7;
+      const y = fleck.y + Math.cos(elapsed * 0.13 + fleck.phase) * 1.6;
+      const s = fleck.size;
+      ctx.save(); ctx.translate(x, y + sample(x, y)); ctx.rotate(fleck.phase + elapsed * 0.035);
+      polygon(ctx, [[-s, 0], [0, -s * 0.6], [s, 0], [0, s * 0.6]]);
+      ctx.fillStyle = `rgba(225,181,98,${fleck.opacity})`; ctx.fill(); ctx.restore();
+    }
+    for (const pad of pads) drawPad(pad);
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.drawImage(grain, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    const vignette = ctx.createRadialGradient(390, 250, 155, 390, 260, 490);
+    vignette.addColorStop(0, 'rgba(0,13,22,0)');
+    vignette.addColorStop(1, 'rgba(0,15,24,.3)');
+    ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H);
+  }
+
+  function resize() {
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const width = window.innerWidth, height = window.innerHeight;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    scale = Math.max(width / W, height / H);
+    offsetX = (width - W * scale) / 2;
+    offsetY = (height - H * scale) / 2;
+    render();
+  }
+  function position(event) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: clamp((event.clientX - rect.left - offsetX) / scale, 0, W),
+      y: clamp((event.clientY - rect.top - offsetY) / scale, 0, H) };
+  }
+  canvas.addEventListener('pointerdown', event => {
+    if (pointer.down || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    event.preventDefault();
+    const p = position(event);
+    pointer.down = true; pointer.id = event.pointerId;
+    pointer.x = p.x; pointer.y = p.y; pointer.lastPulse = elapsed;
+    canvas.setPointerCapture(event.pointerId);
+    disturb(p.x, p.y, -1.25, 12);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (!pointer.down || event.pointerId !== pointer.id) return;
+    const p = position(event);
+    const distance = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+    const steps = Math.min(40, Math.ceil(distance / 5));
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      disturb(pointer.x + (p.x - pointer.x) * t, pointer.y + (p.y - pointer.y) * t, -0.22, 9);
+    }
+    pointer.x = p.x; pointer.y = p.y;
+    if (distance > 1) pointer.lastPulse = elapsed;
+  });
+  function release(event) {
+    if (!pointer.down || event.pointerId !== pointer.id) return;
+    disturb(pointer.x, pointer.y, 0.38, 9);
+    pointer.down = false;
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    pointer.id = null;
+  }
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('lostpointercapture', () => { pointer.down = false; pointer.id = null; });
+  window.addEventListener('blur', () => { pointer.down = false; pointer.id = null; });
+  canvas.addEventListener('keydown', event => {
+    if (event.code === 'Space' || event.code === 'Enter') {
+      event.preventDefault();
+      if (!event.repeat) disturb(W / 2, H / 2, -1.3, 13);
+    }
+  });
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => { lastFrame = 0; accumulator = 0; });
+
+  function frame(timestamp) {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    if (!lastFrame) lastFrame = timestamp;
+    const dt = Math.min((timestamp - lastFrame) / 1000, 0.05);
+    lastFrame = timestamp;
+    elapsed += dt; accumulator += dt;
+    if (pointer.down && elapsed - pointer.lastPulse > 0.42) {
+      disturb(pointer.x, pointer.y, -0.36, 9);
+      pointer.lastPulse = elapsed;
+    }
+    if (!reducedMotion && elapsed > nextDrop && !pointer.down) {
+      disturb(280 + random() * 220, 170 + random() * 160, -0.48, 8);
+      nextDrop = elapsed + 6.8 + random() * 4;
+    }
+    while (accumulator >= 1 / 60) { step(); accumulator -= 1 / 60; }
+    // 30 rendered frames retain a calm cadence without spending idle GPU time.
+    if (timestamp - lastPaint >= 1000 / 32) { render(); lastPaint = timestamp; }
+  }
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

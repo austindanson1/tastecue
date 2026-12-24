@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#052f36">
+  <title>Stillwater</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #052f36; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+    canvas:active { cursor: none; }
+    canvas:focus-visible { outline: 2px solid #d6b76b; outline-offset: -4px; }
+  </style>
+</head>
+<body>
+  <canvas id="water" tabindex="0" role="img" aria-label="An interactive, faceted lily pond. Press and drag to stir the water. Press Space to make a ripple in the center."></canvas>
+  <script>
+  (() => {
+    'use strict';
+    const canvas = document.getElementById('water');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const W = 780, H = 520, TAU = Math.PI * 2;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let dpr = 1, scale = 1, ox = 0, oy = 0, clock = 0, lastFrame = 0;
+    let active = null, lastStroke = null, lastPulse = 0, nextQuietRipple = 7;
+    const ripples = [], flecks = [];
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+    const mix = (a, b, t) => a + (b - a) * t;
+    function random(seed) {
+      return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let n = Math.imul(seed ^ seed >>> 15, 1 | seed); n ^= n + Math.imul(n ^ n >>> 7, 61 | n); return ((n ^ n >>> 14) >>> 0) / 4294967296; };
+    }
+    const rng = random(42268);
+    const background = document.createElement('canvas');
+    background.width = W * 2; background.height = H * 2;
+    const bg = background.getContext('2d');
+    bg.scale(2, 2);
+    const grain = document.createElement('canvas');
+    grain.width = grain.height = 256;
+    const gc = grain.getContext('2d');
+    const noise = gc.createImageData(256, 256);
+    for (let i = 0; i < noise.data.length; i += 4) {
+      const v = rng() * 255;
+      noise.data[i] = noise.data[i + 1] = noise.data[i + 2] = v;
+      noise.data[i + 3] = 255;
+    }
+    gc.putImageData(noise, 0, 0);
+    const texture = ctx.createPattern(grain, 'repeat');
+
+    // A quiet, triangulated bed of reflected color. Every facet is procedural.
+    bg.fillStyle = '#06343b'; bg.fillRect(0, 0, W, H);
+    const grid = [], cols = 13, rows = 10, cellX = 78, cellY = 72;
+    for (let y = 0; y < rows; y++) {
+      grid[y] = [];
+      for (let x = 0; x < cols; x++) {
+        grid[y][x] = { x: (x - 1) * cellX + (rng() - .5) * 68, y: (y - 1) * cellY + (rng() - .5) * 65 };
+      }
+    }
+    function facet(a, b, c) {
+      const x = (a.x + b.x + c.x) / 3, y = (a.y + b.y + c.y) / 3;
+      const diagonal = Math.sin(x * .009 + y * .019 + .6);
+      const glint = Math.pow(Math.max(0, diagonal), 5);
+      const edge = Math.min(1, Math.hypot((x - 390) / 480, (y - 260) / 360));
+      const l = rng() * 5 + glint * 11 - edge * 3;
+      bg.fillStyle = `rgb(${4 + l * .28},${44 + l * 1.1},${51 + l * 1.45})`;
+      bg.beginPath(); bg.moveTo(a.x, a.y); bg.lineTo(b.x, b.y); bg.lineTo(c.x, c.y); bg.closePath(); bg.fill();
+    }
+    for (let y = 0; y < rows - 1; y++) for (let x = 0; x < cols - 1; x++) {
+      const a = grid[y][x], b = grid[y][x + 1], c = grid[y + 1][x], d = grid[y + 1][x + 1];
+      if (rng() > .5) { facet(a, b, c); facet(c, b, d); }
+      else { facet(a, b, d); facet(a, d, c); }
+    }
+    const glow = bg.createRadialGradient(396, 242, 20, 390, 260, 410);
+    glow.addColorStop(0, 'rgba(3,55,60,.05)');
+    glow.addColorStop(.6, 'rgba(0,30,35,.08)');
+    glow.addColorStop(1, 'rgba(0,17,24,.42)');
+    bg.fillStyle = glow; bg.fillRect(0, 0, W, H);
+    bg.globalAlpha = .045; bg.fillStyle = bg.createPattern(grain, 'repeat'); bg.fillRect(0, 0, W, H); bg.globalAlpha = 1;
+
+    const pads = [
+      { x: 28, y: 6, r: 87, angle: .56, seed: 23 },
+      { x: 172, y: -12, r: 34, angle: 1.9, seed: 97 },
+      { x: 766, y: 37, r: 79, angle: 2.8, seed: 38 },
+      { x: 711, y: 136, r: 29, angle: 2.4, seed: 86 },
+      { x: 1, y: 514, r: 93, angle: -.36, seed: 40 },
+      { x: 105, y: 452, r: 36, angle: .68, seed: 42 },
+      { x: 793, y: 507, r: 96, angle: 2.72, seed: 91 },
+      { x: 660, y: 538, r: 47, angle: 3.2, seed: 17 }
+    ];
+    for (const pad of pads) {
+      const rand = random(pad.seed);
+      pad.vertices = [];
+      const opening = .55;
+      pad.vertices.push({ x: pad.r * .035, y: pad.r * -.025 });
+      for (let j = 0; j <= 18; j++) {
+        const a = opening / 2 + (TAU - opening) * j / 18;
+        const r = pad.r * (.975 + rand() * .035);
+        pad.vertices.push({ x: Math.cos(a) * r, y: Math.sin(a) * r * .86 });
+      }
+      pad.tones = Array.from({ length: 19 }, () => rand());
+      pad.phase = rand() * TAU;
+    }
+    function padPath(p) {
+      ctx.beginPath();
+      p.vertices.forEach((v, i) => i ? ctx.lineTo(v.x, v.y) : ctx.moveTo(v.x, v.y));
+      ctx.closePath();
+    }
+    function drawPads(t, shadow) {
+      for (const p of pads) {
+        const sway = reducedMotion ? 0 : Math.sin(t * .28 + p.phase);
+        ctx.save();
+        ctx.translate(p.x + sway * .7, p.y + Math.cos(t * .34 + p.phase) * (reducedMotion ? 0 : .9));
+        if (shadow) ctx.translate(6, 13);
+        ctx.rotate(p.angle + sway * .012);
+        if (shadow) {
+          padPath(p); ctx.fillStyle = 'rgba(0,17,23,.52)'; ctx.fill();
+          ctx.restore(); continue;
+        }
+        padPath(p); ctx.fillStyle = '#315d42'; ctx.fill();
+        const center = { x: -p.r * .08, y: p.r * .045 };
+        for (let j = 1; j < p.vertices.length - 1; j++) {
+          const a = p.vertices[j], b = p.vertices[j + 1], v = p.tones[j];
+          const lit = Math.max(0, -(a.x / p.r) * .4 - (a.y / p.r) * .55);
+          ctx.fillStyle = `rgb(${Math.round(39 + v * 20 + lit * 29)},${Math.round(81 + v * 17 + lit * 26)},${Math.round(57 + v * 9 + lit * 9)})`;
+          ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.closePath(); ctx.fill();
+          if (j % 3 === 0) {
+            ctx.fillStyle = `rgba(151,157,80,${.04 + v * .09})`;
+            ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(a.x, a.y); ctx.lineTo(mix(a.x, b.x, .57), mix(a.y, b.y, .57)); ctx.closePath(); ctx.fill();
+          }
+        }
+        // A little reflected afternoon light catches only the far edge.
+        ctx.beginPath();
+        for (let j = 7; j < 15; j++) {
+          const v = p.vertices[j]; j === 7 ? ctx.moveTo(v.x, v.y) : ctx.lineTo(v.x, v.y);
+        }
+        ctx.strokeStyle = 'rgba(176,174,93,.28)'; ctx.lineWidth = .7; ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function addRipple(x, y, strength = 1, rings = 3, age = 0) {
+      ripples.push({ x, y, strength, rings, born: clock - age, phase: rng() * TAU });
+      if (ripples.length > 34) ripples.shift();
+    }
+    function scatter(x, y, count) {
+      for (let j = 0; j < count; j++) {
+        const a = rng() * TAU, d = 7 + rng() * 16;
+        flecks.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * .75, vx: Math.cos(a) * (3 + rng() * 5), vy: Math.sin(a) * 4, born: clock, life: 1.4 + rng() * 1.3, size: .8 + rng() * 1.1, spin: rng() * TAU });
+      }
+      if (flecks.length > 85) flecks.splice(0, flecks.length - 85);
+    }
+    function ringPoint(r, a, phase, t) {
+      const wobble = Math.sin(a * 3 + phase + t * .2) * 1.7 + Math.sin(a * 7 - phase) * .8;
+      return { x: Math.cos(a) * (r + wobble), y: Math.sin(a) * (r + wobble) * .77 };
+    }
+    function drawRing(x, y, r, opacity, strength, phase, t) {
+      const n = 88, points = [], widths = [];
+      for (let j = 0; j <= n; j++) {
+        const a = j / n * TAU;
+        points.push(ringPoint(r, a, phase, t));
+        widths.push((2 + strength * 2.7 + Math.min(2.8, r * .018)) * (.48 + .32 * Math.sin(a * 4 + phase) + .2 * Math.sin(a * 9 - phase)));
+      }
+      ctx.save(); ctx.translate(x, y);
+      // Facets are ribbons of reflected light, rather than stroked perfect circles.
+      for (let j = 0; j < n; j++) {
+        const a = j / n * TAU, b = (j + 1) / n * TAU;
+        const p = points[j], q = points[j + 1];
+        const innerP = { x: p.x - Math.cos(a) * widths[j], y: p.y - Math.sin(a) * widths[j] * .77 };
+        const innerQ = { x: q.x - Math.cos(b) * widths[j + 1], y: q.y - Math.sin(b) * widths[j + 1] * .77 };
+        const light = .36 + .64 * Math.pow(Math.abs(Math.cos(a + .68)), 3);
+        ctx.fillStyle = `rgba(42,151,156,${opacity * light * .29})`;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.lineTo(innerP.x, innerP.y); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = `rgba(52,174,168,${opacity * light * .34})`;
+        ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(innerQ.x, innerQ.y); ctx.lineTo(innerP.x, innerP.y); ctx.closePath(); ctx.fill();
+        const silver = Math.pow(Math.max(0, Math.cos(a - .86)), 16);
+        if (silver > .08) {
+          ctx.strokeStyle = `rgba(116,216,190,${silver * opacity * .5})`;
+          ctx.lineWidth = .75; ctx.beginPath(); ctx.moveTo(innerP.x, innerP.y); ctx.lineTo(innerQ.x, innerQ.y); ctx.stroke();
+        }
+        const gold = Math.pow(Math.abs(Math.cos(a + 2.3 + Math.sin(phase) * .12)), 36);
+        const broken = .5 + .5 * Math.sin(j * 2.37 + phase * 2);
+        if (gold > .15 && broken > .23 && r > 17) {
+          const w = (1 + strength * .75) * gold * (.35 + broken);
+          ctx.fillStyle = `rgba(243,198,105,${opacity * gold * (.65 + broken * .32)})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+          ctx.lineTo(q.x - Math.cos(b) * w * .3, q.y - Math.sin(b) * w * .3);
+          ctx.lineTo(p.x - Math.cos(a) * w, p.y - Math.sin(a) * w * .77); ctx.closePath(); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+    function drawRipples(t) {
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const p = ripples[i], age = t - p.born;
+        if (age > 5.2 + p.rings * .36) { ripples.splice(i, 1); continue; }
+        for (let k = p.rings - 1; k >= 0; k--) {
+          const a = age - k * .38;
+          if (a < 0 || a > 5.2) continue;
+          const r = 4 + a * (49 + p.strength * 12);
+          const attack = Math.min(1, a * 5);
+          const fade = Math.pow(Math.max(0, 1 - a / 5.2), 1.35);
+          drawRing(p.x, p.y, r, attack * fade * (.6 + p.strength * .5), p.strength, p.phase + k * .31, t);
+        }
+      }
+    }
+    function drawFlecks(t) {
+      for (let i = flecks.length - 1; i >= 0; i--) {
+        const p = flecks[i], age = t - p.born;
+        if (age > p.life) { flecks.splice(i, 1); continue; }
+        const alpha = Math.sin(Math.PI * age / p.life) * .8;
+        ctx.save(); ctx.translate(p.x + p.vx * age, p.y + p.vy * age); ctx.rotate(p.spin + age * .24);
+        ctx.fillStyle = `rgba(240,199,111,${alpha})`;
+        ctx.beginPath(); ctx.moveTo(-p.size, 0); ctx.lineTo(0, -p.size * .64); ctx.lineTo(p.size, 0); ctx.lineTo(0, p.size * .64); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    }
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth, h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      scale = Math.max(w / W, h / H); ox = (w - W * scale) / 2; oy = (h - H * scale) / 2;
+    }
+    function location(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left - ox) / scale, y: (e.clientY - r.top - oy) / scale };
+    }
+    canvas.addEventListener('pointerdown', e => {
+      if (active !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault(); active = e.pointerId;
+      canvas.setPointerCapture(e.pointerId);
+      lastStroke = location(e); lastPulse = clock;
+      addRipple(lastStroke.x, lastStroke.y, 1, 4); scatter(lastStroke.x, lastStroke.y, 6);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (active !== e.pointerId || !lastStroke) return;
+      const p = location(e), dx = p.x - lastStroke.x, dy = p.y - lastStroke.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance >= 15) {
+        const steps = Math.min(8, Math.floor(distance / 15));
+        for (let j = 1; j <= steps; j++) {
+          const f = j / steps;
+          addRipple(lastStroke.x + dx * f, lastStroke.y + dy * f, .36, 1);
+        }
+        if (rng() > .35) scatter(p.x, p.y, 1);
+        lastStroke = p; lastPulse = clock;
+      }
+    });
+    function release(e) {
+      if (e.pointerId !== active) return;
+      if (lastStroke) addRipple(lastStroke.x, lastStroke.y, .6, 2);
+      active = null; lastStroke = null;
+      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+    }
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('lostpointercapture', e => { if (e.pointerId === active) { active = null; lastStroke = null; } });
+    window.addEventListener('blur', () => { active = null; lastStroke = null; });
+    canvas.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) {
+        e.preventDefault(); addRipple(390, 260, 1, 4); scatter(390, 260, 7);
+      }
+    });
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', () => { lastFrame = 0; });
+    function frame(ms) {
+      if (!lastFrame) lastFrame = ms;
+      clock += Math.min(.04, (ms - lastFrame) / 1000); lastFrame = ms;
+      if (active !== null && lastStroke && clock - lastPulse > .48) {
+        addRipple(lastStroke.x, lastStroke.y, .68, 2); lastPulse = clock;
+      }
+      if (!reducedMotion && active === null && clock > nextQuietRipple) {
+        addRipple(330 + rng() * 140, 215 + rng() * 80, .52, 3); nextQuietRipple = clock + 7.5;
+      }
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
+      ctx.globalAlpha = 1; ctx.drawImage(background, 0, 0, W, H);
+      drawPads(clock, true);
+      drawRipples(clock);
+      drawFlecks(clock);
+      if (active !== null && lastStroke) {
+        const {x, y} = lastStroke;
+        const shade = ctx.createRadialGradient(x, y, 1, x, y, 15);
+        shade.addColorStop(0, 'rgba(0,17,25,.45)'); shade.addColorStop(1, 'rgba(0,25,31,0)');
+        ctx.fillStyle = shade; ctx.beginPath(); ctx.ellipse(x, y, 15, 11, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(158,217,184,.54)'; ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.ellipse(x, y, 4.5, 3.1, -.25, .15, 2.6); ctx.stroke();
+      }
+      drawPads(clock, false);
+      ctx.globalAlpha = .032; ctx.fillStyle = texture; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    }
+    resize();
+    addRipple(390, 262, .9, 4, 2.05);
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

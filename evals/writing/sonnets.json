@@ -1,0 +1,26 @@
+{
+  "id": "sonnets",
+  "name": "Sonnets",
+  "type": "copy",
+  "scopes": "Poem, Poetry, Sonnet, Verse, Lyric poetry, Short poem",
+  "refs": [
+    {
+      "text": "That time of year thou mayst in me behold\nWhen yellow leaves, or none, or few, do hang",
+      "url": "https://www.folger.edu/explore/shakespeares-works/shakespeares-sonnets/read/73/",
+      "title": "Shakespeare · Sonnet 73",
+      "note": ""
+    },
+    {
+      "text": "When to the sessions of sweet silent thought\nI summon up remembrance of things past,",
+      "url": "https://www.folger.edu/explore/shakespeares-works/shakespeares-sonnets/read/30/",
+      "title": "Shakespeare · Sonnet 30",
+      "note": ""
+    },
+    {
+      "text": "Like as the waves make towards the pebbl'd shore,\nSo do our minutes hasten to their end;",
+      "url": "https://www.poetryfoundation.org/poems/45095/sonnet-60-like-as-the-waves-make-towards-the-pebbld-shore",
+      "title": "Shakespeare · Sonnet 60",
+      "note": ""
+    }
+  ]
+}

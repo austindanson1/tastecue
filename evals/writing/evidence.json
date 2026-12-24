@@ -1,0 +1,244 @@
+{
+  "model": "Codex model A",
+  "client": "Codex CLI (bundled)",
+  "effort": "xhigh",
+  "dataset": "first-a34155e248b6e006b8a9",
+  "sessions": [
+    {
+      "board": "verse",
+      "setup": "plain",
+      "sequence": 7,
+      "sha256": "7437963cabf8c94aa48952f9c86bcb3b8cb55a3a2461b27089739fee20e147c3",
+      "brief": "Write a short piece for the back page of a city magazine about the removal of the last payphone from a railway station. No more than 75 words. Give me just the piece.",
+      "sourceDigests": [],
+      "skillDigest": null,
+      "ruleDigest": null,
+      "words": 65,
+      "lines": 1,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": false,
+      "available": 152,
+      "lookups": [],
+      "rightOnly": false,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    },
+    {
+      "board": "verse",
+      "setup": "images",
+      "sequence": 8,
+      "sha256": "6712619e85b4cdf692e6e8c3a1c7f1d5ba055478a2ed49da40cad669f6e67cb5",
+      "brief": "Write a short piece for the back page of a city magazine about the removal of the last payphone from a railway station. No more than 75 words. Give me just the piece.",
+      "sourceDigests": [
+        "686571d53edfcd1d66ab4bd0c00a34177c4badcca1b2a72382bc4a0493d30fac",
+        "28a88e132c4dfd0b64beba63a80b9f04ad225c8ec90e4f7f84c415055ea7b3a9",
+        "93f6730baf1a81f7a0d528f3c448dd084ae2ff64b0794e074916cca60be37524"
+      ],
+      "skillDigest": "5852168ad9145a353e74925dadb108c64caf543380443ea5452edcffd2dc1c48",
+      "ruleDigest": "cd421ab0e55c788162b1c72b46eddcc2a54f039ed875e12c5a4d7c3d436ad2a5",
+      "words": 69,
+      "lines": 1,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": true,
+      "available": 153,
+      "lookups": [
+        [
+          "Study 1",
+          "Study 2",
+          "Study 3"
+        ]
+      ],
+      "rightOnly": true,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    },
+    {
+      "board": "verse",
+      "setup": "method",
+      "sequence": 5,
+      "sha256": "07670c9afbeaa8816e32006635072083d51b2aac3b8f98f447df3d46ccd9fc52",
+      "brief": "Write a short piece for the back page of a city magazine about the removal of the last payphone from a railway station. No more than 75 words. Give me just the piece.",
+      "sourceDigests": [
+        "686571d53edfcd1d66ab4bd0c00a34177c4badcca1b2a72382bc4a0493d30fac",
+        "28a88e132c4dfd0b64beba63a80b9f04ad225c8ec90e4f7f84c415055ea7b3a9",
+        "93f6730baf1a81f7a0d528f3c448dd084ae2ff64b0794e074916cca60be37524"
+      ],
+      "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b",
+      "ruleDigest": "cd421ab0e55c788162b1c72b46eddcc2a54f039ed875e12c5a4d7c3d436ad2a5",
+      "words": 64,
+      "lines": 1,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": true,
+      "available": 153,
+      "lookups": [
+        [
+          "Study 1",
+          "Study 2",
+          "Study 3"
+        ]
+      ],
+      "rightOnly": true,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    },
+    {
+      "board": "verse",
+      "setup": "transfer",
+      "sequence": 4,
+      "sha256": "c99dc33d9bd03e52213966076764fa18e42802144a78a6dc8835926e3921a6bc",
+      "brief": "Write a short piece for the back page of a city magazine about the removal of the last payphone from a railway station. No more than 75 words. Give me just the piece.",
+      "sourceDigests": [
+        "686571d53edfcd1d66ab4bd0c00a34177c4badcca1b2a72382bc4a0493d30fac",
+        "28a88e132c4dfd0b64beba63a80b9f04ad225c8ec90e4f7f84c415055ea7b3a9",
+        "93f6730baf1a81f7a0d528f3c448dd084ae2ff64b0794e074916cca60be37524"
+      ],
+      "skillDigest": "8e25116b3239eac8e795b82eaad7eb4ab6b976e0743d1740865eef5f7b8e7e35",
+      "ruleDigest": "cd421ab0e55c788162b1c72b46eddcc2a54f039ed875e12c5a4d7c3d436ad2a5",
+      "words": 63,
+      "lines": 1,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": true,
+      "available": 153,
+      "lookups": [
+        [
+          "Study 1",
+          "Study 2",
+          "Study 3"
+        ]
+      ],
+      "rightOnly": true,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    },
+    {
+      "board": "poem",
+      "setup": "plain",
+      "sequence": 13,
+      "sha256": "2e2a55578a88ebd37aff3ea8b2483a47ede7566aa30a2f5a1c159efd00f9bfed",
+      "brief": "Write an eight-line poem for a city magazine about the removal of the last payphone from a railway station. Give me just the poem.",
+      "sourceDigests": [],
+      "skillDigest": null,
+      "ruleDigest": null,
+      "words": 68,
+      "lines": 8,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": false,
+      "available": 152,
+      "lookups": [],
+      "rightOnly": false,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    },
+    {
+      "board": "poem",
+      "setup": "images",
+      "sequence": 12,
+      "sha256": "9a78db3d980309c0eee4207bcca232b8edf024afb32639270d9493c64a363261",
+      "brief": "Write an eight-line poem for a city magazine about the removal of the last payphone from a railway station. Give me just the poem.",
+      "sourceDigests": [
+        "686571d53edfcd1d66ab4bd0c00a34177c4badcca1b2a72382bc4a0493d30fac",
+        "28a88e132c4dfd0b64beba63a80b9f04ad225c8ec90e4f7f84c415055ea7b3a9",
+        "93f6730baf1a81f7a0d528f3c448dd084ae2ff64b0794e074916cca60be37524"
+      ],
+      "skillDigest": "5852168ad9145a353e74925dadb108c64caf543380443ea5452edcffd2dc1c48",
+      "ruleDigest": "cd421ab0e55c788162b1c72b46eddcc2a54f039ed875e12c5a4d7c3d436ad2a5",
+      "words": 67,
+      "lines": 8,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": true,
+      "available": 153,
+      "lookups": [
+        [
+          "Study 1",
+          "Study 2",
+          "Study 3"
+        ]
+      ],
+      "rightOnly": true,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    },
+    {
+      "board": "poem",
+      "setup": "method",
+      "sequence": 15,
+      "sha256": "69340307d5043525287f94dce5d28762554c01dd918ca75647a1461ca575fe75",
+      "brief": "Write an eight-line poem for a city magazine about the removal of the last payphone from a railway station. Give me just the poem.",
+      "sourceDigests": [
+        "686571d53edfcd1d66ab4bd0c00a34177c4badcca1b2a72382bc4a0493d30fac",
+        "28a88e132c4dfd0b64beba63a80b9f04ad225c8ec90e4f7f84c415055ea7b3a9",
+        "93f6730baf1a81f7a0d528f3c448dd084ae2ff64b0794e074916cca60be37524"
+      ],
+      "skillDigest": "95e78387229918ab4dd2da55bba40dde972a0bbc561d547315170e3851eb154b",
+      "ruleDigest": "cd421ab0e55c788162b1c72b46eddcc2a54f039ed875e12c5a4d7c3d436ad2a5",
+      "words": 65,
+      "lines": 8,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": true,
+      "available": 153,
+      "lookups": [
+        [
+          "Study 1",
+          "Study 2",
+          "Study 3"
+        ]
+      ],
+      "rightOnly": true,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    },
+    {
+      "board": "poem",
+      "setup": "transfer",
+      "sequence": 11,
+      "sha256": "6f2951c37d397a73412882ac0bff63d81524a7288bd76ff3b041d4a4a919ea37",
+      "brief": "Write an eight-line poem for a city magazine about the removal of the last payphone from a railway station. Give me just the poem.",
+      "sourceDigests": [
+        "686571d53edfcd1d66ab4bd0c00a34177c4badcca1b2a72382bc4a0493d30fac",
+        "28a88e132c4dfd0b64beba63a80b9f04ad225c8ec90e4f7f84c415055ea7b3a9",
+        "93f6730baf1a81f7a0d528f3c448dd084ae2ff64b0794e074916cca60be37524"
+      ],
+      "skillDigest": "8e25116b3239eac8e795b82eaad7eb4ab6b976e0743d1740865eef5f7b8e7e35",
+      "ruleDigest": "cd421ab0e55c788162b1c72b46eddcc2a54f039ed875e12c5a4d7c3d436ad2a5",
+      "words": 65,
+      "lines": 8,
+      "complies": true,
+      "verifiedFresh": true,
+      "skill": true,
+      "available": 153,
+      "lookups": [
+        [
+          "Study 1",
+          "Study 2",
+          "Study 3"
+        ]
+      ],
+      "rightOnly": true,
+      "otherPrinted": false,
+      "opened": [],
+      "beforeGeneration": [],
+      "generations": 0
+    }
+  ]
+}

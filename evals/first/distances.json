@@ -1,0 +1,142 @@
+{
+  "dataset" : "first-273fd0f68ec35616f185",
+  "fit" : "scaleFit",
+  "measurements" : [
+    {
+      "board" : "edge",
+      "closerThanBrief" : true,
+      "distanceToEachGallery" : {
+        "edge" : 0.9320873816808065,
+        "pool" : 1.0670340458552043
+      },
+      "gallery" : "Silverline",
+      "meanDistance" : 0.9320873816808065,
+      "nearestGallery" : "edge",
+      "referenceDistances" : [
+        1.0036169290542603,
+        0.8333631157875061,
+        0.9592821002006531
+      ],
+      "setup" : "method"
+    },
+    {
+      "board" : "edge",
+      "closerThanBrief" : true,
+      "distanceToEachGallery" : {
+        "edge" : 0.9450077613194784,
+        "pool" : 1.0493133862813313
+      },
+      "gallery" : "Silverline",
+      "meanDistance" : 0.9450077613194784,
+      "nearestGallery" : "edge",
+      "referenceDistances" : [
+        1.0488457679748535,
+        0.8081480264663696,
+        0.9780294895172119
+      ],
+      "setup" : "images"
+    },
+    {
+      "board" : "edge",
+      "distanceToEachGallery" : {
+        "edge" : 0.948597232500712,
+        "pool" : 1.0697709719340007
+      },
+      "gallery" : "Silverline",
+      "meanDistance" : 0.948597232500712,
+      "nearestGallery" : "edge",
+      "referenceDistances" : [
+        1.0173906087875366,
+        0.8488457798957825,
+        0.9795553088188171
+      ],
+      "setup" : "plain"
+    },
+    {
+      "board" : "edge",
+      "closerThanBrief" : true,
+      "distanceToEachGallery" : {
+        "edge" : 0.8597199122111002,
+        "pool" : 1.0337006251017253
+      },
+      "gallery" : "Silverline",
+      "meanDistance" : 0.8597199122111002,
+      "nearestGallery" : "edge",
+      "referenceDistances" : [
+        0.9465159773826599,
+        0.737604558467865,
+        0.8950392007827759
+      ],
+      "setup" : "notes"
+    },
+    {
+      "board" : "pool",
+      "distanceToEachGallery" : {
+        "edge" : 0.9603486061096191,
+        "pool" : 1.0348931948343914
+      },
+      "gallery" : "High noon",
+      "meanDistance" : 1.0348931948343914,
+      "nearestGallery" : "edge",
+      "referenceDistances" : [
+        1.051694393157959,
+        1.0490916967391968,
+        1.003893494606018
+      ],
+      "setup" : "plain"
+    },
+    {
+      "board" : "pool",
+      "closerThanBrief" : true,
+      "distanceToEachGallery" : {
+        "edge" : 1.0441073576609294,
+        "pool" : 0.8227199713389078
+      },
+      "gallery" : "High noon",
+      "meanDistance" : 0.8227199713389078,
+      "nearestGallery" : "pool",
+      "referenceDistances" : [
+        0.8228703141212463,
+        0.8487651348114014,
+        0.7965244650840759
+      ],
+      "setup" : "method"
+    },
+    {
+      "board" : "pool",
+      "closerThanBrief" : true,
+      "distanceToEachGallery" : {
+        "edge" : 1.04109392563502,
+        "pool" : 0.768883486588796
+      },
+      "gallery" : "High noon",
+      "meanDistance" : 0.768883486588796,
+      "nearestGallery" : "pool",
+      "referenceDistances" : [
+        0.7948037981987,
+        0.7709864974021912,
+        0.7408601641654968
+      ],
+      "setup" : "notes"
+    },
+    {
+      "board" : "pool",
+      "closerThanBrief" : true,
+      "distanceToEachGallery" : {
+        "edge" : 1.0641303261121113,
+        "pool" : 0.7819169759750366
+      },
+      "gallery" : "High noon",
+      "meanDistance" : 0.7819169759750366,
+      "nearestGallery" : "pool",
+      "referenceDistances" : [
+        0.8051360845565796,
+        0.8210968375205994,
+        0.7195180058479309
+      ],
+      "setup" : "images"
+    }
+  ],
+  "platform" : "Version 27.0 (Build 26A428)",
+  "visionRevision" : 2
+}
