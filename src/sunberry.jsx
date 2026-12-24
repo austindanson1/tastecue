@@ -114,7 +114,7 @@ export function IslandPrompt({ view }) {
   );
 }
 
-export function IslandResults({ close, useKit }) {
+export function IslandResults({ close, useKit, fromStart }) {
   return (
     <Dialog title="One prompt, two first drafts" cls="sb-results" onClose={close}>
       <div className="inner">
@@ -122,24 +122,26 @@ export function IslandResults({ close, useKit }) {
         <div className="sb-pair">
           <figure>
             <img src={before} alt="Gray rock with a broad staircase" />
-            <figcaption>Without a gallery</figcaption>
+            <figcaption>Without Tastecue</figcaption>
           </figure>
           <figure>
             <img src={after} alt="Carved steps curving up pink and cream sandstone" />
-            <figcaption>With Sunberry Isle</figcaption>
+            <figcaption>With Tastecue</figcaption>
           </figure>
         </div>
         <p>
-          Two fresh Codex sessions used the same prompt. The second opened all three Rocks images on
-          its own. None had steps.
-        </p>
-        <p>
-          These are the original results. Edit your galleries or drop in new art, then use your copy
-          in a fresh Codex chat. Your result will vary.
+          Same prompt, two fresh Codex chats. With Tastecue, Codex found all three rock references
+          on its own. None had steps.
         </p>
       </div>
       <footer>
-        <CopyPrompt />
+        {fromStart ? (
+          <button className="light" type="button" onClick={close}>
+            See references
+          </button>
+        ) : (
+          <CopyPrompt />
+        )}
         <button type="button" className="primary" onClick={useKit}>
           Use in Codex <ArrowRight />
         </button>

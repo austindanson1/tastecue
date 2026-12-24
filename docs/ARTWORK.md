@@ -14,6 +14,23 @@ The comparison photographs are the first outputs from the recorded Codex session
 
 ImageGen created the nine illustrations and the island cover for this fictional game. [The project file](../art/sunberry/project.json) lists the original kit artwork and hashes. The island is cover art only. In the [recorded test](../evals/sunberry.json), the Codex chat with Tastecue opened all three rock examples before generating. The session without the project opened none. Both output PNGs are the original first attempts, without retouching. The recorded comparison used the [earlier skill](../evals/versions/0.4/skill.md). The current app exports the [whole-gallery skill](../skills/tastecue/SKILL.md).
 
+## Narrated demo
+
+[Why I keep a folder of rocks](../README.md#why-i-keep-a-folder-of-rocks) uses the [Sunberry Isle comparison](../evals/sunberry.json). The game artist is a fictional robot with synthetic narration and MiniMax H3 lip sync. The app footage shows an earlier interface. The illustrations and soundtrack were made for Tastecue. The film has on-screen captions.
+
+<details>
+<summary>Read the transcript</summary>
+
+I make video games, and I can never get the rocks right. I asked Codex for a rock with steps. Nice rock. Wrong game.
+
+This is my island. In Tastecue, I keep folders of art I love. Trees, little houses, water, and yes, a whole folder just for rocks.
+
+I added my collection to my Codex project. Fresh chat, exact same prompt. Codex found all three rock references on its own. Look at that pink sandstone. Even the little cream stripes!
+
+All I asked for was steps. Both first tries. Now that one belongs on my island.
+
+</details>
+
 ## New galleries and comparisons
 
 The optional My words deck has its own [photograph credits, licenses and sources](PHOTOS.md). The [sailboat results](../evals/sublime/index.json) preserve three first image generations and the reported ImageGen prompts. These outputs are separate from the photographers’ work.

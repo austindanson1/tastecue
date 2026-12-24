@@ -25,7 +25,7 @@ Files can be read by people and programs with access to their folder. Codex can 
 
 ## Local storage
 
-The web page bundles its font, icons, images and scripts. Its content security policy blocks external connections. It uses IndexedDB for the library and local storage for scores. Browser file-origin storage can vary, be cleared, or be unavailable. Download backups and scores before moving a file, changing browsers or clearing storage.
+The web page bundles its font, icons, images and scripts. Its content security policy blocks external connections. It uses IndexedDB for the library and local storage for scores and whether you’ve dismissed the welcome screen. Browser file-origin storage can vary, be cleared, or be unavailable. Download backups and scores before moving a file, changing browsers or clearing storage.
 
 The Mac app uses a nonpersistent web view and saves locally under `~/Library/Application Support/Tastecue`. `Current/library.json` stores library data. `Current/Agent` exists for a connected personal skill and holds a filtered projection of enabled personal items. `FirstDrafts-v1.json`, `Sonnets-v1.json` and `Sailboats-v1.json` hold separate reviews. No review can add to My words. The Mac bridge checks the main frame and accepts only known operations. The project destination comes from a native picker. A stale library or score revision cannot silently replace a newer one. The preview library limit is 48 MB.
 

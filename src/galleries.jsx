@@ -25,7 +25,7 @@ import {
 import pilot from 'tastecue:pilot';
 import { Dialog, IconButton, Thumb, Toggle } from './parts.jsx';
 import { WordFolder, ProjectWords } from './words.jsx';
-import { GalleryHome } from './gallery-home.jsx';
+import { GalleryHome, Start } from './gallery-home.jsx';
 import { withWords } from './word-model.mjs';
 import pics from './photos.js';
 import { Sublime } from './sublime.jsx';
@@ -1129,11 +1129,28 @@ export function Galleries({
   saveWords,
   initial,
   startWords,
+  welcome,
   close,
   save,
   busy,
   review,
 }) {
+  const [firstVisit, setFirstVisit] = useState(() => {
+    if (!welcome) return false;
+    try {
+      return localStorage.getItem('tastecue-welcome-v1') !== 'seen';
+    } catch {
+      return true;
+    }
+  });
+  const finishWelcome = () => {
+    setFirstVisit(false);
+    try {
+      localStorage.setItem('tastecue-welcome-v1', 'seen');
+    } catch {
+      // Declining browser storage should never block a choice.
+    }
+  };
   const [projectId, setProject] = useState(initial ? projects[0]?.id || '' : ''),
     [galleryId, setGallery] = useState('');
   const project = projects.find((p) => p.id === projectId);
@@ -1183,11 +1200,15 @@ export function Galleries({
     }
   };
   const island = projects.find((p) => p.galleries.some(isExample));
-  const startIsland = () =>
+  const startIsland = (showDrafts = false) =>
     run(async () => {
       const p = newIsland(uniqueName(projects, sampleName));
       await save([p, ...projects]);
       goTo(p, p.galleries[0]);
+      if (showDrafts) {
+        finishWelcome();
+        open({ kind: 'island', fromStart: true });
+      }
     });
   const openSample = (board) => {
     if (!board) return startIsland();
@@ -1629,14 +1650,28 @@ export function Galleries({
                   {err}
                 </div>
               )}
-              <GalleryHome
-                {...{ projects, highNoon, sonnets, words }}
-                busy={active}
-                create={() => open({ kind: 'new' })}
-                start={openSample}
-                openProject={goTo}
-                game={() => open({ kind: 'words', start: true })}
-              />
+              {firstVisit ? (
+                <Start
+                  busy={active}
+                  photo={highNoon.refs[0].image}
+                  passage={sonnets.refs[0].text.split(/\\n|\n/)[0]}
+                  demo={() => startIsland(true)}
+                  create={() => {
+                    finishWelcome();
+                    open({ kind: 'new' });
+                  }}
+                  skip={finishWelcome}
+                />
+              ) : (
+                <GalleryHome
+                  {...{ projects, highNoon, sonnets, words }}
+                  busy={active}
+                  create={() => open({ kind: 'new' })}
+                  start={openSample}
+                  openProject={goTo}
+                  game={() => open({ kind: 'words', start: true })}
+                />
+              )}
             </>
           )}
         </div>
@@ -1653,13 +1688,17 @@ export function Galleries({
           <Setup {...{ modal, project, projects, gallery, common, remove }} save={setup} />
         )}
         {modal?.kind === 'island' && (
-          <IslandResults close={hide} useKit={() => open({ kind: 'kit' })} />
+          <IslandResults
+            fromStart={modal.fromStart}
+            close={hide}
+            useKit={() => open({ kind: 'kit' })}
+          />
         )}
         {modal?.kind === 'samples' && (
           <Dialog title="Sample galleries" cls="pg-choose" onClose={hide}>
             <div className="inner pg-examples">
               <IslandChoice
-                start={startIsland}
+                start={() => startIsland()}
                 busy={active}
                 reopen={island ? () => goTo(island, island.galleries.find(isExample)) : null}
               />

@@ -4,7 +4,7 @@
 
 These are real first drafts from fresh Codex chats. Each comparison uses the same user prompt. The user never mentioned the gallery. Look at the references under each pair, make your pick and open the answer. You can pick neither.
 
-[Download Tastecue](https://github.com/austindanson1/tastecue/releases/latest/download/Tastecue.html) to score the full set offline, or [open the game art sample in Codex](../README.md#try-it-in-codex) to run your own prompt.
+[Install Tastecue](../INSTALL.md) to score the full set offline, or [try the game art prompt in Codex](GUIDE.md#try-it-in-codex).
 
 ## Product photos
 

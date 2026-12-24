@@ -19,6 +19,7 @@ The checks use disposable storage. They never ask a model to make a new draft. A
 | `node test/whole-review.mjs` | Seven images together, a long gallery, 237 passages and zooming to the last match |
 | `node test/galleries.mjs` | Samples, teaching questions, multiple projects, paste, image drops, export filtering, CLI installation and safe refresh, match-only test preview and backup restore |
 | `node test/sunberry.mjs` | Original file hashes, four galleries, the prompt, both recorded outputs, a fresh copy and an editable local version |
+| `node test/welcome.mjs` | Try the demo, start a project or browse galleries, check responsive layouts and reopen the app |
 | `node test/gallery-home.mjs` | Sample tiles, selectable sonnets, tutorial, 20 words, saved pairs, new permissions on replacement and undo |
 | `node --test test/combine.test.mjs` | Multiple pairs, withheld labels, data integrity, matching settings, local rendering and write protection |
 | `node test/words.mjs` | Skip, undo, consent per choice and project, alternate adjectives, exact image exports, opt-out and a touch gesture on Chromium |
@@ -35,7 +36,7 @@ The checks use disposable storage. They never ask a model to make a new draft. A
 
 ## Reproduce the browser release
 
-Run `npm run package:offline` in a clean checkout. The packager checks the five offline pages, their script hashes and embedded notices. It includes those pages, the MIT license and third-party notices in `build/Tastecue-offline.zip`. Only named files enter the archive. The separate `build/Tastecue.html` is the same app as the copy inside the archive.
+Run `npm run package:offline` in a clean checkout. The packager checks the five offline pages, their script hashes and embedded notices. It includes those pages, the MIT license, third-party notices and a self-contained Sunberry Isle project in `build/Tastecue-offline.zip`. The example uses the public artwork, a local rule and the current skill. Test it with the [local check](../INSTALL.md#local-check). Only named files enter the archive. The separate `build/Tastecue.html` is the same app as the copy inside the archive.
 
 To check downloaded files, place `SHA256SUMS` and the two release assets in one directory and run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. If you only downloaded the app, compare its SHA-256 value with the line for `Tastecue.html`. Checksums help detect transfer mistakes. Obtain them from a trusted release.
 

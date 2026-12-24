@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.6.0
+
+- Paste the [setup prompt](README.md) into Codex to install the offline app and a separate Sunberry Isle project.
+- Choose **Try the demo** or **Add my references** on first launch. **Browse galleries** skips straight to the gallery.
+- Compare the two first drafts, then open the references that guided the second one.
+
 ## 0.5.0
 
 First public release for Codex.

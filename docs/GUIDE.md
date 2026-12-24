@@ -1,43 +1,44 @@
 # Tastecue user guide
 
-[Back to Tastecue](../README.md) · [Try the demos](DEMOS.md) · [Download the app](https://github.com/austindanson1/tastecue/releases/latest/download/Tastecue.html) · [Connect an existing project](PROJECT-KIT.md#connect-an-existing-project)
+[Setup](../INSTALL.md) · [Five comparisons](DEMOS.md) · [Connect an existing project](PROJECT-KIT.md#connect-an-existing-project) · [Build from source](#build-from-source)
 
 ## Watch the walkthrough
 
-In 16 seconds, see both first drafts, switch the preview from a rock to a tree and download the project for Codex. The preview runs locally. The kit still includes all nine checked references.
+Choose **Try the demo** for the two Sunberry Isle drafts or **Add my references** to [start your own gallery](#start-with-one-gallery). **Browse galleries** opens the other examples. Returning users can open **Sunberry Isle → Rocks → See both drafts**.
 
-![Screen recording of Sunberry Isle. See both drafts opens the rock comparison. In Use in Codex, changing the prompt to Paint a tree replaces the three rocks with two trees. Download kit saves the project.](sunberry-walkthrough.webp)
+![Try the demo, see three rock references, change the preview to Paint a tree and download the project for Codex.](sunberry-walkthrough.webp)
 
-[Open the recording at full size](sunberry-walkthrough.webp) · [Try this project in Codex](../README.md#try-it-in-codex)
+[Open the recording at full size](sunberry-walkthrough.webp) · [Narrated demo and transcript](ARTWORK.md#narrated-demo)
 
 ## See the rock comparison
 
-Open the downloaded **Tastecue.html** file in a desktop browser. Choose **Sunberry Isle → Rocks → See both drafts**. The prompt is identical on both sides. You can look through the gallery and compare the results before running anything.
+[Two fresh Codex chats](../evals/sunberry.json) received the same prompt. Only the second project had Tastecue. That chat opened all three rock references before drawing. The steps came from the prompt. The pink sandstone and cream stripes fit the gallery.
 
 ![Two first drafts in the Sunberry Isle sample with the prompt and the Use in Codex button.](rocks.png)
 
-Choose **Use in Codex** to see which references a task matches. The sample contains nine images. The prompt below matches three. The preview predicts what the lookup will return. For a live run, check which files Codex actually opened.
+Choose **See references** to visit the Rocks gallery. **Use in Codex** previews which of the nine images match your prompt. A preview shows matches. Check the activity in a live chat to see which images Codex actually opened.
 
 ![Sunberry Isle’s Use in Codex screen with the three matches, the prompt and the Download kit button.](use-in-codex.png)
 
+## Try it in Codex
+
+Open **Sunberry Isle** inside your [Tastecue installation](../INSTALL.md) as a local Codex project. Start a fresh chat and send just the original request.
+
+~~~text
+Draw a rock with steps carved into it for my game. Plain background.
+~~~
+
+Look for the gallery lookup and three image views in the activity. Try `Paint a tree` in a new chat to find the two tree references. Live runs require the right tools, including image generation for the drawing, and use your Codex account and quota. The recorded pair used an earlier skill. Your results will vary.
+
 ## Check the sample locally
 
-[Download the Sunberry Isle kit](https://github.com/austindanson1/tastecue/releases/download/v0.5.0/Tastecue-Sunberry-Isle.zip) or export it using **Download kit**. Unzip it, inspect the files and open a terminal in the **Tastecue** folder. This optional check requires Node.js 18+. It uses the local lookup without contacting a model or changing another project.
+Open a terminal in **Sunberry Isle**. This optional check needs Node.js 18+ and uses no model calls. For a kit exported from the app, use the folder containing `AGENTS.md`.
 
 ~~~sh
 echo 'Draw a rock with steps carved into it for my game. Plain background.' | node .agents/skills/tastecue/scripts/lookup.cjs --from 1
 ~~~
 
-Look for **Sloping slab**, **Twin spires** and **Sea arch** in the result. Replace the prompt with `Paint a tree` for **Windward** and **Orchard**. A request like `Fix the login endpoint` should return zero matches.
-
-For a live drawing, open the same folder in Codex, start a fresh chat and send just the original request. The [recorded pair](../evals/sunberry.json) used the earlier skill. The kit uses the version shipped in 0.5.0. Image generation and other live work use your account and quota.
-
-<details>
-<summary>Verify the sample ZIP</summary>
-
-The sample is a direct export from the 0.5.0 app. The name on GitHub identifies the project. Its SHA-256 digest is `262dd52a606e3e6de03ef24df4cc617619b965318312972b5890c9bd5449e2c3`. You can check the downloaded ZIP with `shasum -a 256 Tastecue-Sunberry-Isle.zip` on macOS or `sha256sum Tastecue-Sunberry-Isle.zip` on Linux. A new export will have its own IDs and file timestamps. [Public sample art and hashes](../art/sunberry/project.json)
-
-</details>
+Look for **Sloping slab**, **Twin spires** and **Sea arch**. Try `Paint a tree` for **Windward** and **Orchard**. A request like `Fix the login endpoint` should return zero matches. [Public art and hashes](../art/sunberry/project.json)
 
 ## If Codex skips the examples
 
@@ -53,7 +54,7 @@ The sample is a direct export from the 0.5.0 app. The name on GitHub identifies 
 
 For a first test, keep the unzipped kit in its own folder. Use Node.js 22 or newer for building and comparing drafts. The lookup alone works with Node.js 18 or newer.
 
-1. Select the empty **Create project** tile or open a sample. Give it a gallery such as *Product photos*, *Game assets*, *Editorial*, *Water*, *Writing* or *Interfaces*. A project can have several galleries.
+1. Choose **Add my references** on first launch or **Create project** from the gallery. Give it a gallery such as *Product photos*, *Game assets*, *Editorial*, *Water*, *Writing* or *Interfaces*. A project can have several galleries.
 2. Under **Use for**, list phrases that describe the work. Try `editorial photos, product photography, still life`. Add exclusions under **Skip for**. These apply to every reference in that gallery.
 3. Drop in images, a folder of images, or a passage of text. Add a note only if something specific matters. **Help me put it into words** asks four short questions and lets you review your words before saving.
 4. Check the items for this project. A star breaks ties between equally relevant items. **Use in Codex** previews the matching examples for a task.
@@ -134,3 +135,18 @@ In the worked example, an immaculately staged chair makes a small mess startling
 On a Mac with a personal 0.4 skill installed, open **Connect agents**, disconnect the earlier skill, then reconnect to install the current version. Your saved references stay in place. Tastecue leaves edited copies alone.
 
 The optional **Library** stores individual references, including links and saved video frames. Personal sharing is separate from project snapshots. Gallery imports start private. The app does no automatic captioning, indexing service calls, telemetry or background model requests.
+
+## Build from source
+
+Use Node.js 22+ and npm. Build the standalone app or run `npm run package:offline` for the full ZIP including the Codex example.
+
+~~~sh
+npm ci --ignore-scripts
+npm run build
+~~~
+
+Open `build/Tastecue.html`. The other pages contain the standalone studies. On macOS 14+ with Xcode command line tools, `npm run mac` builds an app signed for local use. Set `TASTECUE_OUT` for another output folder.
+
+[Checks](CHECKS.md) · [Contribute](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Release notes](../CHANGELOG.md) · [MIT license](../LICENSE) · [Artwork and credits](ARTWORK.md)
+
+The MIT license covers Tastecue’s code and documentation. Photos, icons, fonts and other dependencies retain their own terms. See the [photo credits](PHOTOS.md) and the app’s notices. Your own galleries stay yours. Tastecue is an independent project for Codex.

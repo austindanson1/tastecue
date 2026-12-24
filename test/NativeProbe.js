@@ -50,6 +50,8 @@ const toggleAgent = async (number, id, enable) => {
 };
 check((await bridge.postMessage({ action: 'load' })) === '', 'home isolation');
 await waitFor(() => el('.pg-panel[open]'), 'gallery landing');
+click('.gh-start > button');
+await waitFor(() => el('.gh-home'), 'gallery cards');
 click('[aria-label="Word matching game"]');
 await waitFor(() => el('.wc-how-actions .primary'), 'tutorial opens');
 click('.wc-how-actions .primary');

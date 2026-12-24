@@ -665,3 +665,212 @@
   background: linear-gradient(135deg, #dae6f1, #c5d2ec);
   padding: 0 3px;
 }
+
+.gh-start {
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  width: min(100%, 862px);
+  min-height: min(800px, calc(100dvh - 130px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding-block: 30px;
+}
+.gh-start h1 {
+  font-size: clamp(29px, 4.2vw, 48px);
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 655;
+  letter-spacing: -0.055em;
+}
+.gh-options > .ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 31%;
+  height: auto;
+  transform: translateY(-77%);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.7;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 80%, transparent);
+}
+.gh-options {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 22px;
+}
+.gh-options > button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  align-items: stretch;
+  color: var(--ink);
+  border-radius: 24px;
+  background: linear-gradient(155deg, #fff, #f8fbff);
+  padding: 9px;
+  border: 1px solid #b9d1ed;
+  box-shadow:
+    inset 0 1px #fff,
+    0 16px 42px -22px #3050854d,
+    0 3px 4px #3262a00d;
+  transition:
+    box-shadow 0.18s,
+    transform 0.18s;
+  min-width: 0;
+}
+.gh-options > button:is(:hover, :focus-visible) {
+  transform: translateY(-3px);
+  border-color: #878eee;
+  box-shadow:
+    0 24px 50px -24px #5139aa59,
+    0 2px 5px #5d54f025;
+}
+.gh-land,
+.gh-paper {
+  display: grid;
+  aspect-ratio: 1.46;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  place-items: center;
+}
+.gh-land img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+.gh-paper {
+  background: linear-gradient(148deg, #cdedff, #c5d7ff 64%, #dbd4ff);
+  container-type: inline-size;
+}
+.gh-paper > :not(b) {
+  position: absolute;
+  width: 39%;
+  aspect-ratio: 0.88;
+  border: 4px solid white;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px #26226530;
+  object-fit: cover;
+  margin-bottom: 5%;
+}
+.gh-paper img:first-child {
+  transform: translate(-57%, 7%) rotate(-13deg);
+}
+.gh-paper img:last-of-type {
+  transform: translate(57%, 7%) rotate(13deg);
+}
+.gh-paper > span {
+  z-index: 1;
+  background: #fffcec;
+  color: #543326;
+  padding: 4.5% 3.5%;
+  font:
+    italic 4.35cqw/1.17 Georgia,
+    serif;
+  overflow: hidden;
+}
+.gh-paper span svg {
+  display: block;
+  margin-bottom: 9%;
+  width: 5cqw;
+  height: 5cqw;
+  color: #945740;
+}
+.gh-paper b {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 10%;
+  z-index: 2;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #121a2b;
+  box-shadow: 0 5px 7px #18295538;
+  color: white;
+}
+.gh-paper b svg {
+  width: 60%;
+  height: 60%;
+}
+.gh-next {
+  padding: 19px 13px 15px;
+  display: grid;
+  gap: 5px 8px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: 100%;
+  white-space: normal;
+}
+.gh-next strong {
+  font-size: clamp(20px, 2.15vw, 24px);
+  letter-spacing: -0.045em;
+}
+.gh-next > svg {
+  width: 23px;
+  height: 23px;
+}
+.gh-next > span {
+  grid-column: 1 / -1;
+  color: #475a77;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 450;
+}
+.gh-start .fd-learn {
+  font-size: 15px;
+}
+@media (max-width: 720px) {
+  .gh-start {
+    min-height: 0;
+    gap: 18px;
+    padding: 6px 0 16px;
+    max-width: 410px;
+  }
+  .gh-options > .ribbon {
+    display: none;
+  }
+  .gh-options {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .gh-options > button {
+    padding: 7px;
+    border-radius: 20px;
+  }
+  .gh-next {
+    padding: 11px 8px 8px;
+    gap: 3px;
+  }
+  .gh-next > span {
+    font-size: 14px;
+  }
+  .gh-land,
+  .gh-paper {
+    aspect-ratio: 1.95;
+    border-radius: 14px;
+  }
+  .gh-paper > :not(b) {
+    width: 30%;
+    border-width: 3px;
+  }
+  .gh-paper > span {
+    padding: 3% 2.6%;
+    font-size: 3.1cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-options > button {
+    transition: none;
+  }
+}

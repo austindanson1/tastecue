@@ -4,6 +4,7 @@ import { Ribbon } from './glints.jsx';
 import { prompts } from './word-model.mjs';
 import { isExample, sampleName } from './sunberry.jsx';
 import island from '../art/sunberry/island.png';
+import phones from '../art/lilac.webp';
 import pics from './photos.js';
 import './gallery-home.css';
 
@@ -105,6 +106,48 @@ function SavedProject({ project, open, busy }) {
         </div>
       )}
     </Card>
+  );
+}
+
+export function Start({ demo, create, skip, busy, photo, passage }) {
+  return (
+    <main className="gh-start">
+      <h1>Where would you like to start?</h1>
+      <div className="gh-options">
+        <Ribbon id="first-visit" />
+        <button type="button" onClick={demo} disabled={busy} aria-label="Try the demo">
+          <span className="gh-land">
+            <img src={island} alt="" />
+          </span>
+          <span className="gh-next">
+            <strong>Try the demo</strong>
+            <ArrowRight />
+            <span>Compare two Codex drafts for Sunberry Isle.</span>
+          </span>
+        </button>
+        <button type="button" onClick={create} disabled={busy} aria-label="Add my references">
+          <span className="gh-paper" aria-hidden="true">
+            <img src={photo} alt="" />
+            <span>
+              <Quote />
+              {passage}
+            </span>
+            <img src={phones} alt="" />
+            <b>
+              <Plus />
+            </b>
+          </span>
+          <span className="gh-next">
+            <strong>Add my references</strong>
+            <ArrowRight />
+            <span>Start a project with images or writing.</span>
+          </span>
+        </button>
+      </div>
+      <button type="button" className="fd-learn" disabled={busy} onClick={skip}>
+        Browse galleries <ArrowRight />
+      </button>
+    </main>
   );
 }
 

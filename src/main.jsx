@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   X,
@@ -204,7 +204,11 @@ function App() {
             location.hash === '#projects' ||
             location.hash === '#words')
         )
-          setModal({ name: 'galleries', words: location.hash === '#words' });
+          setModal({
+            name: 'galleries',
+            words: location.hash === '#words',
+            welcome: !location.hash && data.revision === 0 && data.projects.length === 0,
+          });
         refresh().catch((e) => notice(String(e)));
       })
       .catch((e) => setFatal(e.message || String(e)));
@@ -216,7 +220,8 @@ function App() {
       dragDepth.current = 0;
     }
   }, [modal]);
-  useEffect(() => {
+  // A native menu command can arrive as soon as an editor closes, before passive effects run.
+  useLayoutEffect(() => {
     if (!state) return;
     const paste = (e) => {
       if (modal || e.target.closest?.('input,textarea,[contenteditable]')) return;
@@ -729,6 +734,7 @@ function App() {
           library={state.items}
           initial={modal.seed}
           startWords={modal.words}
+          welcome={modal.welcome}
           save={(projects) => save({ projects })}
           busy={busy}
           close={hide}

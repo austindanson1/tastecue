@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { blank, project, projectItems } from '../src/model.mjs';
 
 const dir = resolve(process.env.TASTECUE_OUT || 'build');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -41,6 +42,46 @@ for (const file of [...pages, 'NOTICES.txt']) {
   }
   table['Tastecue/' + file] = data;
 }
+
+// The example is a separate Codex workspace. Build it from the public art
+// manifest, never by walking an installed .agents folder or a user's library.
+const example = 'Tastecue/Sunberry Isle/';
+const skill = example + '.agents/skills/tastecue/';
+const spec = JSON.parse(readFileSync('art/sunberry/project.json', 'utf8'));
+const galleries = spec.galleries.map(({ id, name, scopes, items }) => ({
+  id,
+  name,
+  scopes,
+  skip: '',
+  items: items.map(({ title, asset, sha256 }) => {
+    assert.match(asset, /^[a-z0-9-]+\.webp$/);
+    const bytes = readFileSync(join('art/sunberry', asset));
+    assert.equal(hash(bytes), sha256);
+    return {
+      ...blank(),
+      title,
+      id: asset.slice(0, -5),
+      image: 'data:image/webp;base64,' + bytes.toString('base64'),
+      include: true,
+    };
+  }),
+}));
+const { library, assets } = project(
+  projectItems({ id: 'sunberry-isle', name: spec.name, galleries }),
+);
+assert.equal(assets.length, 9);
+table[example + 'AGENTS.md'] = readFileSync('evals/first/rule.md');
+table[example + 'README.md'] = Buffer.from(
+  '# Sunberry Isle\n\nOpen this folder as a local Codex project. Start a fresh chat and ask\n\n> ' +
+    spec.prompt +
+    '\n\nTry “Paint a tree” next. The sample stays in this folder. To use your own references, open Tastecue.html in the parent folder.\n',
+);
+table[skill + '.gitignore'] = Buffer.from('*\n');
+for (const file of ['SKILL.md', 'scripts/match.cjs', 'scripts/lookup.cjs'])
+  table[skill + file] = readFileSync(join('skills/tastecue', file));
+table[skill + 'references/library.json'] = Buffer.from(JSON.stringify(library, null, 2));
+for (const asset of assets)
+  table[skill + 'references/' + asset.name] = Buffer.from(asset.base64, 'base64');
 
 // A fixed local DOS date keeps identical inputs reproducible across time zones.
 const archive = zipSync(table, { level: 6, mtime: new Date(2000, 0, 1) });

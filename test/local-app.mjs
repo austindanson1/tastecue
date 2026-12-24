@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // No shared profile, live project, provider login or network connection.
-export async function testApp(name, task, { touch = false } = {}) {
+export async function testApp(name, task, { touch = false, firstVisit = false } = {}) {
   const engine = process.env.ENGINE || 'chromium';
   const out = resolve(process.env.TASTECUE_OUT || 'build');
   const temp = mkdtempSync(join(out, 'local-'));
@@ -26,6 +26,8 @@ export async function testApp(name, task, { touch = false } = {}) {
       acceptDownloads: true,
     });
     page.setDefaultTimeout(10000);
+    // The first offline load parses a large standalone bundle before any UI is ready.
+    page.setDefaultNavigationTimeout(45000);
     page.on('pageerror', (e) => issues.push(e.message.slice(0, 240)));
     page.on('console', (m) => {
       if (m.type() === 'error') issues.push(m.text().slice(0, 240));
@@ -75,6 +77,7 @@ export async function testApp(name, task, { touch = false } = {}) {
       }
     };
     await page.goto(pathToFileURL(join(out, name + '.html')).href);
+    if (name === 'Tastecue' && !firstVisit) await click('Browse galleries');
     await task({ page, el, btn, click, fill, download, capture, widths, temp, engine });
     assert.deepEqual(issues, []);
     console.log('✓ ' + engine + ' · ' + name + ' · no external requests or script errors');

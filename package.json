@@ -1,6 +1,6 @@
 {
   "name": "tastecue",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Project galleries and blind first-draft reviews for Codex",
   "type": "module",
@@ -12,7 +12,7 @@
     "mac": "npm run build && node scripts/mac.mjs",
     "test": "node --test test/*.test.mjs",
     "test:ui": "npm run build && node test/browser.mjs",
-    "check": "npm test && npm run test:ui && node test/study.mjs && node test/first-ui.mjs && node test/whole-review.mjs && node test/galleries.mjs && node test/sunberry.mjs && node test/gallery-home.mjs && node test/words.mjs && node test/reading.mjs && node test/sublime.mjs && npm run evals:profiles",
+    "check": "npm test && npm run test:ui && node test/welcome.mjs && node test/study.mjs && node test/first-ui.mjs && node test/whole-review.mjs && node test/galleries.mjs && node test/sunberry.mjs && node test/gallery-home.mjs && node test/words.mjs && node test/reading.mjs && node test/sublime.mjs && npm run evals:profiles",
     "evals:profiles": "node scripts/profiles.mjs",
     "format": "prettier --write src scripts skills/tastecue/scripts test --ignore-unknown",
     "test:mac": "npm run mac && node scripts/store-test.mjs && node scripts/native-test.mjs",
