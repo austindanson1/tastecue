@@ -1,112 +1,75 @@
 # Tastecue
 
-Tastecue gives Codex a gallery of examples for each project. Save the references you usually reach for halfway through a revision so Codex can consult them before the first draft.
+**An open-source extension for Codex that brings your references into the first draft.**
 
-**[Download Tastecue.html](https://github.com/austindanson1/tastecue/releases/latest/download/Tastecue.html)** and open the saved file in a desktop browser. Try the samples and judge real first drafts offline, without signing in. The [full release](https://github.com/austindanson1/tastecue/releases/latest) also includes standalone studies and checksums.
+You ask for a rock with steps. You get a perfectly good rock that belongs in somebody else’s game. Now you’re digging up the same references and explaining the style all over again.
 
-You need a local Codex project and Node.js to use a gallery with an agent. The optional comparison runner uses your Codex account and quota. [See what leaves your library](docs/DATA.md).
+Tastecue lets you save images and writing once per project. Ask in your own words, even in a fresh chat, and Codex can look at the right examples before it starts.
+
+**[Watch the 16-second walkthrough](docs/GUIDE.md#watch-the-walkthrough)** · **[Try five demos](docs/DEMOS.md)** · **[Use in Codex](#try-it-in-codex)** · **[Get the app](https://github.com/austindanson1/tastecue/releases/latest/download/Tastecue.html)**
 
 ## One prompt, two rocks
 
-Open **Sunberry Isle → Rocks → See both drafts**. Two fresh Codex chats got the same prompt. One had access to the collection, including three sandstone references. Neither chat saw an example with steps.
+Two fresh Codex chats got the same request. Only the second project had a gallery.
 
 > Draw a rock with steps carved into it for my game. Plain background.
 
-![The same rock prompt with both recorded first drafts](docs/rocks.png)
+<table>
+  <tr>
+    <th width="50%">Prompt alone</th>
+    <th width="50%">With Tastecue</th>
+  </tr>
+  <tr>
+    <td><img src="art/sunberry/without.png" alt="A gray boulder with a staircase carved into the front."></td>
+    <td><img src="art/sunberry/with.png" alt="A coral sandstone staircase with cream stripes running through the steps."></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <strong>The three references in Sunberry Isle’s Rocks gallery</strong><br>
+      <img width="31%" src="art/sunberry/sloping-slab.webp" alt="A sloping slab of coral rock with pale bands.">
+      <img width="31%" src="art/sunberry/twin-spires.webp" alt="Two striped sandstone spires.">
+      <img width="31%" src="art/sunberry/sea-arch.webp" alt="A sea arch in the same red sandstone.">
+    </td>
+  </tr>
+</table>
 
-To try it yourself, choose **Use in Codex** and connect a folder or download the kit. Start a fresh chat in that folder and paste the prompt unchanged. The recorded comparison used the earlier skill and all three rock images. The current skill asks Codex to inspect every checked reference in each matching gallery. A fresh generation will vary. [See the run record](evals/sunberry.json).
+Codex opened all three rock references on its own and skipped the other six images in the project. The steps came from the brief. The pink sandstone and cream stripes fit the gallery. [See the original run](evals/sunberry.json).
 
-Two more sample projects come with the app. **High noon** pairs hard shadows with poolside products. **Sonnets** holds three editable text excerpts from Shakespeare. Opening a sample creates a local copy. Add your own examples, edit the phrases, or go back to **Gallery** to start a different project.
+**Which first draft would you keep?** Try the [product photos](docs/DEMOS.md#product-photos), [moving water](docs/DEMOS.md#moving-water), [writing](docs/DEMOS.md#writing) and [two meanings of “sublime”](docs/DEMOS.md#one-word-two-meanings) right on GitHub. Pick before you reveal the answers. These are recorded examples from earlier versions. New runs will vary.
 
-## Start with one gallery
+## Try it in Codex
 
-![Gallery with three editable samples, an empty Create project tile and a separate word matching game](docs/library.png)
+1. **[Download the Sunberry Isle project](https://github.com/austindanson1/tastecue/releases/download/v0.5.0/Tastecue-Sunberry-Isle.zip)** (2.6 MB). Unzip it and open the **Tastecue** folder containing `AGENTS.md` as a local Codex project. Keep the hidden `.agents` folder with it.
+2. **Start a fresh chat.** Send this prompt. There’s no need to mention Tastecue.
 
-[Photograph credits and licenses](docs/PHOTOS.md) for the word game thumbnails.
+   ~~~text
+   Draw a rock with steps carved into it for my game. Plain background.
+   ~~~
 
-For a first test, keep the unzipped kit in its own folder. Use Node.js 22 or newer for building and comparing drafts. The lookup alone works with Node.js 18 or newer.
+3. **Check the activity.** Look for the gallery lookup and the three image views before the first drawing. Then try `Paint a tree`. The same project has two tree references.
 
-1. Select the empty **Create project** tile or open a sample. Give it a gallery such as *Product photos*, *Game assets*, *Editorial*, *Water*, *Writing* or *Interfaces*. A project can have several galleries.
-2. Under **Use for**, list phrases that describe the work. Try `editorial photos, product photography, still life`. Add exclusions under **Skip for**. These apply to every reference in that gallery.
-3. Drop in images, a folder of images, or a passage of text. Add a note only if something specific matters. **Help me put it into words** asks four short questions and lets you review your words before saving.
-4. Check the items for this project. A star breaks ties between equally relevant items. **Use in Codex** previews the matching examples for a task.
-5. In the native Mac app choose **Choose folder…** and review the destination and project rule. To use a portable copy, choose **Download kit**, unzip it and open its *Tastecue* folder as a project. The [kit guide](docs/PROJECT-KIT.md) covers existing repositories, updates and removal.
+You’ll need Node.js 18+ on the path Codex uses and image generation for the drawing. Live runs use your Codex account and quota. [Check the matches locally without a model call](docs/GUIDE.md#check-the-sample-locally) or [connect an existing project](docs/PROJECT-KIT.md#connect-an-existing-project).
 
-A kit contains actual copies of your checked references. New snapshots include their own Git ignore rule. Review tracked files, changes to `AGENTS.md` and anything you send to an agent. Keep backups, kits and comparison reports private.
+## Make it yours
 
-Start a fresh local Codex chat in the project. Ask for the work normally.
+1. [Download Tastecue.html](https://github.com/austindanson1/tastecue/releases/latest/download/Tastecue.html) and open the saved file in a desktop browser. You can explore, edit and judge the samples offline without signing in.
+2. Choose **Create project**. Make a gallery, add images or text, and enter the phrases you use under **Use for**. A gallery called *Rocks* might also match *boulders* and *cliffs*.
+3. Select **Use in Codex** to preview a prompt. Choose **Download kit**, unzip it and open the new **Tastecue** folder in Codex.
 
-> Create a square editorial product photograph of a pair of over-ear headphones for a design magazine. No people, words or logos.
+![Tastecue with three editable sample projects, a Create project tile and the word matching game.](docs/library.png)
 
-The project contains a [standing rule](evals/first/rule.md) in `AGENTS.md` and the local skill at `.agents/skills/tastecue/`. The lookup needs Node.js 18 or newer on the agent’s path. It uses explicit words, short phrases and simple plural normalization. Exclusions win. The lookup returns every checked reference from each matching gallery. More specific phrases and stars only set reading order. Personal word matches add context without replacing gallery examples. The preview flags overlapping galleries. Try “editorial style photo” in High noon or “water look” in a Water gallery.
+[Photo credits](docs/PHOTOS.md) · [Gallery walkthrough](docs/GUIDE.md) · [Compare your own first drafts blind](docs/GUIDE.md#run-a-comparison-with-your-own-prompt)
 
-**How much gets reviewed?** By default Codex is asked to read every matching passage and note, open every matching image and consider the collection as a whole. It can work through long sets in batches. If you only want two examples, say so in the brief. Uncheck items to keep them outside the kit. Review of a large set uses more time and context. The preview predicts a literal match. Check **Session details** after a comparison to see what was actually retrieved and opened.
+## How it works with Codex
 
-**A connection is a snapshot.** Kits made before 0.5 retain their earlier limit until you refresh or re-export them. To refresh it, select the same project folder again. Use **Remove from folder…** before deleting the local project. Export a new kit for another computer. Check version control before sharing a project. Anyone who can read these files can see all checked examples. See [what leaves the library](docs/DATA.md).
+Tastecue works inside a project through two features built into Codex.
 
-## Word matching game
+- A [project instruction](evals/first/rule.md) in `AGENTS.md` tells Codex when to look for references. An unrelated task like fixing a login endpoint can skip them.
+- A [local skill](skills/tastecue/SKILL.md) in `.agents/skills/tastecue/` matches your request to galleries. It asks Codex to inspect **every checked example in each matching gallery** and decide which details matter for this brief. You can narrow or skip the review in your prompt.
 
-What does *sublime* look like to you? A sky full of northern lights or a wading bird lifting off a misty lake?
+The setup stays in that folder and needs no system-wide installation. The kit is a snapshot. Export a fresh copy when your references change. [How Codex finds skills](https://learn.chatgpt.com/docs/build-skills) · [How project instructions work](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
-![The tutorial for pairing a design word with a photograph](docs/word-game.png)
-
-Choose **Word matching game** from Gallery for a short tutorial. Try all 20 design words, use the list to jump to one like *crispy*, or write your own. Tap a picture you like or swipe toward it. **I don’t like either** and **Skip** both move on without saving a photograph. You can stop at any time.
-
-**Done for now** opens **My words**. Choose **Change photo** to revisit the original pair, keep the current choice, switch sides or remove the match. **Undo** brings back a recent choice. A replacement needs fresh project permission.
-
-The game draws on [twelve first-place photographs](docs/PHOTOS.md). After the first 20 questions it makes new pairings from the same set. Each pick starts private, even if you previously shared other choices. In a project, open **My words** to include individual choices or turn on the project switch to include the current set. When only some choices are selected, **Include all** adds the rest. Switching off removes every word from this project. Disable **Enable My words** in the folder to retain your choices privately and clear all project selections. Refresh or remove existing snapshots separately.
-
-Want to see what a word can change? Open **Try the “sublime” blind test** in the folder or **First drafts → Review options → Two ways to see sublime**. Choose a sailboat for each reference, or pass on all three. The same pictures are available for both decisions. Revealing shows the generation setups and tool prompts. Review choices never become personal preferences.
-
-## The part worth measuring
-
-**First drafts** shows the same request under four conditions. Each round starts with the gallery and the brief. The candidates are shuffled. Choose Yes or No for whether you would use it as delivered. Optionally rate how closely it belongs on a scale from 1 to 5. A draft can be a close fit and still need work. It is fine to reject every draft.
-
-![Four unlabeled headphone photographs judged against a poolside product gallery](docs/first-drafts.png)
-
-Open **Scorecard** when ready. You can reveal a single round or finish every round before seeing any labels. Revealing locks those scores. The scorecard counts galleries where a setup earned a Yes and the brief alone earned a No, the reverse, and the two kinds of tie. Pairs with a failed playback stay out of those counts. The fit table appears only if you give numeric ratings. A score download includes your votes, comments, order and revealed results. It contains no images. Restore it using **Review options** in the same edition.
-
-The original study includes 16 first drafts across four galleries. It retains its fictional caption references and earlier skill so saved scores stay interpretable. The photo rounds use first outputs. In Moon pond, press and drag. The default view plays one live study at a time. Choose **Restart**, **Watch a drag** for a short recording, or **Didn’t run** to exclude a failed interaction from scores.
-
-**First drafts → Reading room** compares short prose and eight-line poems against three passages by William Shakespeare. Its eight first replies and the three sailboat photographs are [separate experiments](evals/NEW-STUDIES.md). Each study keeps its own scores. [Read the first-draft protocol](evals/FIRST-DRAFTS.md) for prompts, comparisons, evidence and limitations. The [earlier 55-session study](evals/README.md) explains why the project rule matters.
-
-### Run a comparison with your own prompt
-
-Choose **Compare drafts** in a project, pick **Image** or **Writing** and type your usual prompt. Inspect the target examples. You can include the rest of the checked project to test selection, or send only the matches. Download the test and unzip it outside other repositories.
-
-From its *Tastecue* folder, preview locally with Node.js 22 or newer.
-
-~~~sh
-node Tests/compare.cjs
-~~~
-
-Only the following explicit command starts two sessions. Use a trusted kit, Git and a signed-in local Codex CLI with app-server support. Account usage applies. Image tests also need image generation. Your local tools and permissions still apply.
-
-~~~sh
-node Tests/compare.cjs --run
-~~~
-
-Open `Review.html` in the results folder printed by the command. It includes the matched references, the brief and both first outputs. Anyone with the file can inspect them. A clean comparison requires a baseline without another Tastecue skill. See [the kit guide](docs/PROJECT-KIT.md).
-
-### Review several briefs together
-
-From a built source checkout, combine two to six completed results folders in one private, offline scorecard. The command reads the local run records and checks the prompts and first outputs. It consumes no model calls. Leave the original results in place.
-
-~~~sh
-node scripts/combine.mjs My-review.html "First brief" ./results/one "Second brief" ./results/two "Third brief" ./results/three
-~~~
-
-Use a different label for each round. Vote on each draft, choose **Next brief**, then **Review scores** and **Reveal completed**. Each pair is shuffled independently. Keep the HTML private because it embeds the reference material. [Read the method and limits](docs/COMPARISONS.md).
-
-## How to teach taste
-
-**Read the skill** in the app shows the complete [SKILL.md](skills/tastecue/SKILL.md). Start with the impression the whole collection leaves. Which relationships create it? An outlier can show what may change while that feeling survives. Decide which aspects serve the new audience and medium. The six questions start with what the example is and what it is made of. Describe the experience in order, ask why the choices work together for this audience, then ask **What is my version?** for every part. Check the result as a whole against the brief.
-
-In the worked example, an immaculately staged chair makes a small mess startling. Local knowledge may turn the surprise into a joke. A New York launch for a dog chew could put a rat on an immaculate dog bed with the chew. Would a viewer feel included in a local joke, or worry about contamination? That question can change the idea again. Other references might depend on quiet, rhythm or clarity. Start each reading fresh.
-
-On a Mac with a personal 0.4 skill installed, open **Connect agents**, disconnect the earlier skill, then reconnect to install the current version. Your saved references stay in place. Tastecue leaves edited copies alone.
-
-The optional **Library** stores individual references, including links and saved video frames. Personal sharing is separate from project snapshots. Gallery imports start private. The app does no automatic captioning, indexing service calls, telemetry or background model requests.
+**Keep your own kits private.** They contain copies of every checked reference. New snapshots include a Git ignore rule, but already tracked files can still be shared. Codex may send references to your model provider. [What leaves your library](docs/DATA.md)
 
 ## Build from source
 
