@@ -1,6 +1,6 @@
 {
   "name": "tastecue",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Project galleries and blind first-draft reviews for Codex",
   "type": "module",
@@ -10,6 +10,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "mac": "npm run build && node scripts/mac.mjs",
+    "mac:universal": "npm run build && node scripts/mac.mjs --universal",
+    "package:mac": "node scripts/package-mac.mjs",
     "test": "node --test test/*.test.mjs",
     "test:ui": "npm run build && node test/browser.mjs",
     "check": "npm test && npm run test:ui && node test/welcome.mjs && node test/study.mjs && node test/first-ui.mjs && node test/whole-review.mjs && node test/galleries.mjs && node test/sunberry.mjs && node test/gallery-home.mjs && node test/words.mjs && node test/reading.mjs && node test/sublime.mjs && npm run evals:profiles",

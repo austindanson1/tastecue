@@ -36,11 +36,26 @@ The checks use disposable storage. They never ask a model to make a new draft. A
 
 ## Reproduce the browser release
 
-Run `npm run package:offline` in a clean checkout. The packager checks the five offline pages, their script hashes and embedded notices. It includes those pages, the MIT license, third-party notices and a self-contained Sunberry Isle project in `build/Tastecue-offline.zip`. The example uses the public artwork, a local rule and the current skill. Test it with the [local check](../INSTALL.md#local-check). Only named files enter the archive. The separate `build/Tastecue.html` is the same app as the copy inside the archive.
+Run `npm run package:offline` in a clean checkout. The packager checks the five offline pages, their script hashes and embedded notices. It includes those pages, the MIT license, third-party notices and a self-contained Sunberry Isle project in `build/Tastecue-offline.zip`. The example uses the public artwork, a local rule and the current skill. Test it with the [local check](../INSTALL.md#check-the-example). Only named files enter the archive. The separate `build/Tastecue.html` is the same app as the copy inside the archive.
 
-To check downloaded files, place `SHA256SUMS` and the two release assets in one directory and run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. If you only downloaded the app, compare its SHA-256 value with the line for `Tastecue.html`. Checksums help detect transfer mistakes. Obtain them from a trusted release.
+To check downloaded files, place `SHA256SUMS` and the three release assets in one directory and run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. If you only downloaded the app, compare its SHA-256 value with the line for `Tastecue.html`. Checksums help detect transfer mistakes. Obtain them from a trusted release.
 
 Before publishing, inspect the complete Git history being shared, run a secret scan, review asset rights and metadata, audit locked dependencies and test the files in a fresh directory. Never upload the entire build folder. Private study builds, app data and test downloads belong outside a release.
+
+## Verify a Mac release
+
+The public ZIP contains **Tastecue.app**, **Sunberry Isle** and the license. Extract it with `ditto -x -k`. Run the following from the extracted `Tastecue-macOS` directory.
+
+~~~sh
+codesign --verify --deep --strict Tastecue.app
+spctl --assess --type execute --verbose=2 Tastecue.app
+xcrun lipo -archs Tastecue.app/Contents/MacOS/Tastecue
+xcrun stapler validate Tastecue.app
+~~~
+
+Check for both `arm64` and `x86_64`, the expected Developer ID in [setup](../INSTALL.md) and Apple's attached notarization ticket. Test a normal first launch, a returning library and the [sample lookup](../INSTALL.md#check-the-example). An existing browser install must not change which app opens.
+
+For a source build, `npm run mac` builds for the current Mac. `npm run mac:universal` builds both architectures. Use separate empty `TASTECUE_OUT` directories for these builds. The build scripts sign for local use only. Distribution requires a Developer ID signature, secure timestamp, hardened runtime and Apple notarization. Run `npm run package:offline` with the same `TASTECUE_OUT` as the universal build. Set `TASTECUE_SIGNED_APP` to the separate, signed and stapled bundle before running `npm run package:mac`. It checks the extracted app and sample and updates `SHA256SUMS`. It never submits or publishes anything.
 
 ## Audit the evidence
 

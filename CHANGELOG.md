@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.6.1
+
+- The same [setup prompt](README.md) opens a signed, notarized Mac app on macOS 14+ and the offline HTML app on other desktops.
+- Both downloads include the same editable Sunberry Isle project. Mac and browser libraries stay separate.
+
 ## 0.6.0
 
 - Paste the [setup prompt](README.md) into Codex to install the offline app and a separate Sunberry Isle project.

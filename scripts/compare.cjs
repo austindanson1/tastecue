@@ -215,7 +215,7 @@ async function launch(env, setup, kind, brief, targets, notes, artifactDir) {
   let imageProblem = '';
   try {
     await client.call('initialize', {
-      clientInfo: { name: 'tastecue_local_test', version: '0.6.0' },
+      clientInfo: { name: 'tastecue_local_test', version: '0.6.1' },
       capabilities: { experimentalApi: true },
     });
     client.send({ method: 'initialized' });

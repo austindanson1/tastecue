@@ -9,6 +9,8 @@ https://github.com/austindanson1/tastecue/blob/main/INSTALL.md
 
 Tastecue is an **open-source extension for Codex**. Save images and writing once per project. Codex can use them on the first draft, so you don’t have to explain your style in every chat.
 
+*Native on macOS 14+ · HTML elsewhere*
+
 **Same prompt. Two fresh Codex chats.**
 
 > Draw a rock with steps carved into it for my game. Plain background.

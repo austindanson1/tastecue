@@ -285,7 +285,7 @@ export function Settings({ state, onClose, onImport, onConnect, onSwitch, busy }
               <img src={mark} alt="" />
               <div>
                 <b>Tastecue</b>
-                <small>0.6 · {isMac ? 'Mac' : 'Browser'} edition</small>
+                <small>0.6.1 · {isMac ? 'Mac' : 'Browser'} edition</small>
               </div>
             </div>
             <p>

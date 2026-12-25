@@ -2,6 +2,12 @@
 
 [Setup](../INSTALL.md) · [Five comparisons](DEMOS.md) · [Connect an existing project](PROJECT-KIT.md#connect-an-existing-project) · [Build from source](#build-from-source)
 
+## Which edition opens?
+
+The [Codex setup prompt](../README.md) installs **Tastecue.app** on macOS 14+ (Apple silicon and Intel). SPRIN GAME, LLC signs the app and Apple notarizes it. It opens in its own window. On other desktops it opens **Tastecue.html** in your browser.
+
+The two editions keep [separate libraries](DATA.md#local-storage). To move from a browser, choose **Library → Settings → Back up my library**. In the Mac app, choose **Library → Settings → Import backup or reviews**. Check your projects before removing the browser copy. New imports start private.
+
 ## Watch the walkthrough
 
 Choose **Try the demo** for the two Sunberry Isle drafts or **Add my references** to [start your own gallery](#start-with-one-gallery). **Browse galleries** opens the other examples. Returning users can open **Sunberry Isle → Rocks → See both drafts**.
@@ -22,7 +28,7 @@ Choose **See references** to visit the Rocks gallery. **Use in Codex** previews 
 
 ## Try it in Codex
 
-Open **Sunberry Isle** inside your [Tastecue installation](../INSTALL.md) as a local Codex project. Start a fresh chat and send just the original request.
+Open the **Sunberry Isle** folder linked by Codex after [setup](../INSTALL.md) as a local Codex project. On Mac it sits outside the app bundle. Start a fresh chat and send just the original request.
 
 ~~~text
 Draw a rock with steps carved into it for my game. Plain background.

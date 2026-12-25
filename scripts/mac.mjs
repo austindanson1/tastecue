@@ -21,7 +21,9 @@ const c = join(app, 'Contents'),
   r = join(c, 'Resources');
 const icons = join(stage, 'Tastecue.iconset');
 const dest = join(out, 'Tastecue.app');
-const identifier = 'app.tastecue.local';
+// Keep signed releases separate from development builds in Launch Services.
+const universal = process.argv.includes('--universal');
+const identifier = universal ? 'app.tastecue.mac' : 'app.tastecue.local';
 const run = (tool, ...args) => execFileSync(tool, args, { stdio: 'inherit' });
 const hasRsvg = (() => {
   try {
@@ -39,7 +41,7 @@ try {
     CFBundleName: 'Tastecue',
     CFBundleDisplayName: 'Tastecue',
     CFBundlePackageType: 'APPL',
-    CFBundleVersion: '1',
+    CFBundleVersion: '2',
     CFBundleShortVersionString: JSON.parse(readFileSync('package.json', 'utf8')).version,
     CFBundleIconFile: 'Tastecue.icns',
     LSMinimumSystemVersion: '14.0',
@@ -82,24 +84,45 @@ try {
     mkdirSync(join(r, 'tastecue', 'scripts'), { recursive: true });
     copyFileSync(join('skills/tastecue', file), join(r, 'tastecue', file));
   }
-  run(
-    'xcrun',
-    'swiftc',
-    '-O',
-    '-swift-version',
-    '5',
-    '-parse-as-library',
-    '-target',
-    process.arch === 'arm64' ? 'arm64-apple-macosx14.0' : 'x86_64-apple-macosx14.0',
-    '-module-cache-path',
-    join(out, 'module-cache'),
-    'macos/Store.swift',
-    'macos/ProjectLink.swift',
-    'macos/Tastecue.swift',
-    '-o',
-    join(bin, 'Tastecue'),
-  );
-  run('codesign', '--force', '--sign', '-', app);
+  const executable = join(bin, 'Tastecue');
+  const architectures = universal
+    ? ['arm64', 'x86_64']
+    : [process.arch === 'arm64' ? 'arm64' : 'x86_64'];
+  const slices = [];
+  for (const arch of architectures) {
+    const target = universal ? join(stage, 'Tastecue-' + arch) : executable;
+    run(
+      'xcrun',
+      'swiftc',
+      '-O',
+      '-swift-version',
+      '5',
+      '-parse-as-library',
+      '-target',
+      arch + '-apple-macosx14.0',
+      '-module-cache-path',
+      join(out, 'module-cache'),
+      'macos/Store.swift',
+      'macos/ProjectLink.swift',
+      'macos/Tastecue.swift',
+      '-o',
+      target,
+    );
+    slices.push(target);
+  }
+  if (universal) {
+    run('xcrun', 'lipo', '-create', ...slices, '-output', executable);
+    const built = execFileSync('xcrun', ['lipo', '-archs', executable], { encoding: 'utf8' })
+      .trim()
+      .split(/\s+/);
+    if (
+      built.length !== architectures.length ||
+      !architectures.every((arch) => built.includes(arch))
+    )
+      throw Error('Incomplete universal app. Got ' + built.join(', '));
+  }
+  // Local signature only. Distribution signing and notarization happen separately.
+  run('codesign', '--force', '--options', 'runtime', '--sign', '-', app);
   run('codesign', '--verify', '--deep', '--strict', app);
   if (existsSync(dest)) {
     const current = execFileSync(
