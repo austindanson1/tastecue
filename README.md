@@ -47,15 +47,27 @@ https://github.com/user-attachments/assets/8a610302-a4c5-4dc4-b4b8-01dd7115b5c8
 <table>
   <tr><th colspan="3">Without Tastecue</th></tr>
   <tr>
-    <td width="33%"><img src="docs/posters/the-social-network-without.webp" alt="The Social Network without Tastecue. A grid of profile photos cuts across a dark portrait."></td>
-    <td width="33%"><img src="docs/posters/whiplash-without.webp" alt="Whiplash without Tastecue. A bloody drumstick rests on a gold cymbal."></td>
-    <td width="33%"><img src="docs/posters/arrival-without.webp" alt="Arrival without Tastecue. A spacecraft floats over a misty valley beneath a ring of ink."></td>
+    <td><img src="docs/posters/the-social-network-without.webp" alt="The Social Network without Tastecue. A grid of profile photos cuts across a dark portrait."></td>
+    <td><img src="docs/posters/whiplash-without.webp" alt="Whiplash without Tastecue. A bloody drumstick rests on a gold cymbal."></td>
+    <td><img src="docs/posters/arrival-without.webp" alt="Arrival without Tastecue. A spacecraft floats over a misty valley beneath a ring of ink."></td>
   </tr>
   <tr><th colspan="3">With Tastecue</th></tr>
   <tr>
     <td><img src="docs/posters/the-social-network-with.webp" alt="The Social Network with Tastecue. A blue default profile icon covers a face on cream paper."></td>
     <td><img src="docs/posters/whiplash-with.webp" alt="Whiplash with Tastecue. A black-and-white fist grips a splintered drumstick against red."></td>
     <td><img src="docs/posters/arrival-with.webp" alt="Arrival with Tastecue. A figure in orange faces a spacecraft framed by a single ink circle."></td>
+  </tr>
+  <tr><th colspan="3">One gallery for all three films</th></tr>
+  <tr>
+    <td colspan="3" align="center">
+      <img width="21.2%" src="docs/posters/references/marie-antoinette.webp" alt="Marie Antoinette. A pink haze obscures the face above a satin gown.">
+      <img width="21.6%" src="docs/posters/references/the-substance.webp" alt="The Substance. A tiny figure sits in a vast field of neon green.">
+      <img width="21%" src="docs/posters/references/musica.webp" alt="Musica. A dark silhouette emerges through a frosted surface beside yellow type.">
+      <img width="24.3%" src="docs/posters/references/the-zone-of-interest.webp" alt="The Zone of Interest. A red flower fills a black frame.">
+      <img width="21.3%" src="docs/posters/references/black-swan.webp" alt="Black Swan. Rows of small white letters cross a blurred face.">
+      <img width="22.3%" src="docs/posters/references/the-lobster.webp" alt="The Lobster. A man embraces an empty silhouette.">
+      <img width="20.8%" src="docs/posters/references/contact.webp" alt="Contact. Nine frames move from a face into an eye and out into space.">
+    </td>
   </tr>
 </table>
 

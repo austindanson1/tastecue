@@ -18,11 +18,15 @@ ImageGen created the nine illustrations and the island cover for this fictional 
 
 For each [pair of posters](../README.md#movie-posters), two fresh Codex chats got the same prompt. We changed only the film title between pairs. We kept the model, reasoning effort and client the same. No prompt mentioned style or references.
 
-One project in each pair had the Tastecue rule, skill and a private gallery. Codex opened the skill and all seven images before generating a poster. In the other project, Codex opened no references.
+One project in each pair had the Tastecue rule, skill and the same seven references. Codex opened the skill and all seven images before generating a poster. In the other project, Codex opened no references.
 
 Each completed chat produced one ImageGen poster. The first *Arrival* run stopped after one image without a report. We set that image aside unseen and repeated both chats. The [comparison record](../evals/posters.json) lists the prompts, blind video order and file hashes.
 
-These are unofficial concepts made for Tastecue, with no studio affiliation. The WebP copies keep the full frame and original dimensions. The reference images stay private.
+The six generated posters are unofficial concepts made for Tastecue, with no studio affiliation. The WebP copies keep the full frame and original dimensions.
+
+The seven thumbnails below the drafts are the exact images from the contributor’s gallery. These third-party works are excluded from Tastecue’s MIT license.
+
+[Marie Antoinette](posters/references/marie-antoinette.webp) · [The Substance](posters/references/the-substance.webp) · [Musica](posters/references/musica.webp) · [The Zone of Interest](posters/references/the-zone-of-interest.webp) · [Black Swan](posters/references/black-swan.webp) · [The Lobster](posters/references/the-lobster.webp) · [Contact](posters/references/contact.webp)
 
 ## Narrated demo
 

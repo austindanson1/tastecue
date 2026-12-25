@@ -2,6 +2,43 @@
   "study": "Tastecue 0.5 movie posters",
   "method": "Each film used the same prompt in two fresh Codex projects with the same model, reasoning effort and client. Only one project had a Tastecue rule, skill and gallery.",
   "gallerySize": 7,
+  "references": [
+    {
+      "title": "Marie Antoinette",
+      "file": "docs/posters/references/marie-antoinette.webp",
+      "sha256": "076d30a7f69fdd14e3dbd565708d08cf5bc4139e6d43ccafca589ba53175701b"
+    },
+    {
+      "title": "The Substance",
+      "file": "docs/posters/references/the-substance.webp",
+      "sha256": "d9b99e873123b7087b1a657bf01f60cd529dfcbed5da694f73abe59cd6edd0be"
+    },
+    {
+      "title": "Musica",
+      "file": "docs/posters/references/musica.webp",
+      "sha256": "82bd88ab162648d6c8a2960a6d7df1ad6dfadbb435db55414603071a627e4da7"
+    },
+    {
+      "title": "The Zone of Interest",
+      "file": "docs/posters/references/the-zone-of-interest.webp",
+      "sha256": "764e9ea402f57fa2938ab548b002ec291829f7aad7e7b358c65d9eacf64055ff"
+    },
+    {
+      "title": "Black Swan",
+      "file": "docs/posters/references/black-swan.webp",
+      "sha256": "89bbb8e065e545f2d31b05dc7d1e397b90762092afb8672873942f7cf36e2d03"
+    },
+    {
+      "title": "The Lobster",
+      "file": "docs/posters/references/the-lobster.webp",
+      "sha256": "8710c53d481b3f6d4b277188ba5e6b8a8709b4880cc153fc821631d3ec41c2d7"
+    },
+    {
+      "title": "Contact",
+      "file": "docs/posters/references/contact.webp",
+      "sha256": "e123ea2fa462275a5715ecde0958b32f03e0bb6eb6eccbf71da7f232528079b7"
+    }
+  ],
   "pairsStarted": 4,
   "pairsCompleted": 3,
   "excluded": "The first Arrival attempt stopped after one image with no report. We set it aside unseen and repeated both chats.",
