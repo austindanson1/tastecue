@@ -40,6 +40,27 @@ Sound on · 37 seconds · [Transcript](docs/ARTWORK.md#narrated-demo)
 
 https://github.com/user-attachments/assets/8a610302-a4c5-4dc4-b4b8-01dd7115b5c8
 
+## Movie posters
+
+> Make a movie poster for The Social Network.
+
+<table>
+  <tr><th colspan="3">Without Tastecue</th></tr>
+  <tr>
+    <td width="33%"><img src="docs/posters/the-social-network-without.webp" alt="The Social Network without Tastecue. A grid of profile photos cuts across a dark portrait."></td>
+    <td width="33%"><img src="docs/posters/whiplash-without.webp" alt="Whiplash without Tastecue. A bloody drumstick rests on a gold cymbal."></td>
+    <td width="33%"><img src="docs/posters/arrival-without.webp" alt="Arrival without Tastecue. A spacecraft floats over a misty valley beneath a ring of ink."></td>
+  </tr>
+  <tr><th colspan="3">With Tastecue</th></tr>
+  <tr>
+    <td><img src="docs/posters/the-social-network-with.webp" alt="The Social Network with Tastecue. A blue default profile icon covers a face on cream paper."></td>
+    <td><img src="docs/posters/whiplash-with.webp" alt="Whiplash with Tastecue. A black-and-white fist grips a splintered drumstick against red."></td>
+    <td><img src="docs/posters/arrival-with.webp" alt="Arrival with Tastecue. A figure in orange faces a spacecraft framed by a single ink circle."></td>
+  </tr>
+</table>
+
+Two fresh chats per title. With Tastecue, Codex found all seven references. [How we tested](docs/ARTWORK.md#movie-posters)
+
 ## Walkthrough
 
 ![Try the demo, see which examples match a prompt and download a project for Codex.](docs/sunberry-walkthrough.webp)

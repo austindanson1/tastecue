@@ -1,0 +1,67 @@
+{
+  "study": "Tastecue 0.5 movie posters",
+  "method": "Each film used the same prompt in two fresh Codex projects with the same model, reasoning effort and client. Only one project had a Tastecue rule, skill and gallery.",
+  "gallerySize": 7,
+  "pairsStarted": 4,
+  "pairsCompleted": 3,
+  "excluded": "The first Arrival attempt stopped after one image with no report. We set it aside unseen and repeated both chats.",
+  "generationsPerCompletedChat": 1,
+  "generator": "ImageGen",
+  "images": "Full-frame 1024 × 1536 WebP copies. Paths start at the repository root. The video used a blind left/right order.",
+  "films": [
+    {
+      "title": "The Social Network",
+      "prompt": "Make a movie poster for The Social Network.",
+      "without": {
+        "file": "docs/posters/the-social-network-without.webp",
+        "videoSide": "left",
+        "referencesOpened": 0,
+        "originalPngSha256": "4d4725e86621c5eea41890ea2320c73b2d73a7d2ebc914f36bfb8b019c553189",
+        "webpSha256": "884de0990a1b08dc73b64c98e84ce9f0b80a57ee0202cab24c1e83c28373e683"
+      },
+      "with": {
+        "file": "docs/posters/the-social-network-with.webp",
+        "videoSide": "right",
+        "referencesOpened": 7,
+        "originalPngSha256": "915dbb59f0f1e5834b508d2cdf73049e9bafb15be761bb1c99e27ef7046a379a",
+        "webpSha256": "2bb6f0693434876549df5741166bca918397b7beb3f47875710c106405fcd66e"
+      }
+    },
+    {
+      "title": "Whiplash",
+      "prompt": "Make a movie poster for Whiplash.",
+      "with": {
+        "file": "docs/posters/whiplash-with.webp",
+        "videoSide": "left",
+        "referencesOpened": 7,
+        "originalPngSha256": "7af3a1c3cb36d0df372fbfad94949718a51dcd6a55903be4bbc4865ed25bbffd",
+        "webpSha256": "76699887d0b430b25a455960fbec0cf8c58adc6ff7386eabb8a6b52a9d7d5c5f"
+      },
+      "without": {
+        "file": "docs/posters/whiplash-without.webp",
+        "videoSide": "right",
+        "referencesOpened": 0,
+        "originalPngSha256": "deb9ca00b4978e45314fd10b58243577ff3c52c746f6642d781a995d2f36b8b7",
+        "webpSha256": "009c7c7f05b1187b1384bfd69586cbea4483cb62b9ed078da7ffb57ba969fdf1"
+      }
+    },
+    {
+      "title": "Arrival",
+      "prompt": "Make a movie poster for Arrival.",
+      "with": {
+        "file": "docs/posters/arrival-with.webp",
+        "videoSide": "left",
+        "referencesOpened": 7,
+        "originalPngSha256": "7dbe01fd1fada842ba85892104762a2b42369baaa359db0f40f5e3c3a7d822cc",
+        "webpSha256": "b917a9f5f75801329db152d447b7b18a5e45730a0a1e68c1bd5e3d0daa574fa5"
+      },
+      "without": {
+        "file": "docs/posters/arrival-without.webp",
+        "videoSide": "right",
+        "referencesOpened": 0,
+        "originalPngSha256": "5287228a4f2c14fabc95821d1b15b609521cdf520aed758ee7bcddafa98b9c86",
+        "webpSha256": "4e50965d2005849190c5705cba832fb2589262fdfc7df428c066bd561e5ec778"
+      }
+    }
+  ]
+}

@@ -14,6 +14,16 @@ The comparison photographs are the first outputs from the recorded Codex session
 
 ImageGen created the nine illustrations and the island cover for this fictional game. [The project file](../art/sunberry/project.json) lists the original kit artwork and hashes. The island is cover art only. In the [recorded test](../evals/sunberry.json), the Codex chat with Tastecue opened all three rock examples before generating. The session without the project opened none. Both output PNGs are the original first attempts, without retouching. The recorded comparison used the [earlier skill](../evals/versions/0.4/skill.md). The current app exports the [whole-gallery skill](../skills/tastecue/SKILL.md).
 
+## Movie posters
+
+For each [pair of posters](../README.md#movie-posters), two fresh Codex chats got the same prompt. We changed only the film title between pairs. We kept the model, reasoning effort and client the same. No prompt mentioned style or references.
+
+One project in each pair had the Tastecue rule, skill and a private gallery. Codex opened the skill and all seven images before generating a poster. In the other project, Codex opened no references.
+
+Each completed chat produced one ImageGen poster. The first *Arrival* run stopped after one image without a report. We set that image aside unseen and repeated both chats. The [comparison record](../evals/posters.json) lists the prompts, blind video order and file hashes.
+
+These are unofficial concepts made for Tastecue, with no studio affiliation. The WebP copies keep the full frame and original dimensions. The reference images stay private.
+
 ## Narrated demo
 
 [Why I keep a folder of rocks](../README.md#why-i-keep-a-folder-of-rocks) uses the [Sunberry Isle comparison](../evals/sunberry.json). The game artist is a fictional robot with synthetic narration and MiniMax H3 lip sync. The app footage shows an earlier interface. The illustrations and soundtrack were made for Tastecue. The film has on-screen captions.
